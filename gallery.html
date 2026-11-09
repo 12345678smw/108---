@@ -1,0 +1,82 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
+
+  图文列表页：展示后端接口链接，并渲染 shen_gallery 表中的图文数据（图片为网络图片）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图文列表 | 科技资讯全栈平台</title>
+  <link rel="stylesheet" href="./css/shen_common.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="shen_topbar">
+    <div class="shen_topbar__inner">
+      <a class="shen_topbar__brand" href="./index.html">
+        <span class="shen_topbar__logo">SHEN</span>
+        <span>科技资讯全栈平台</span>
+      </a>
+      <nav class="shen_topbar__nav">
+        <a class="shen_topbar__link" href="./index.html">首页</a>
+        <a class="shen_topbar__link" href="./database.html">数据库连接</a>
+        <a class="shen_topbar__link" href="./news.html">科技新闻</a>
+        <a class="shen_topbar__link is-active" href="./gallery.html">图文列表</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shen_main">
+    <div class="shen_page-head">
+      <h1 class="shen_page-head__title">图文列表</h1>
+      <p class="shen_page-head__desc">
+        数据来源：MySQL 数据表 shen_gallery，图片使用网络图片地址，通过后端接口按发布日期倒序返回
+      </p>
+    </div>
+
+    <!-- 接口地址展示 -->
+    <section class="shen_card">
+      <h2 class="shen_card__title">后端接口地址</h2>
+      <div class="shen_api-box">
+        <span class="shen_api-box__method">GET</span>
+        <a class="shen_api-box__url" id="shen_api_url" href="http://localhost:8108/api/shen_gallery/list" target="_blank">
+          http://localhost:8108/api/shen_gallery/list
+        </a>
+      </div>
+    </section>
+
+    <!-- 数据概览 -->
+    <div class="shen_stat-row">
+      <div class="shen_stat">
+        <span class="shen_stat__label">数据表</span>
+        <span class="shen_stat__value">shen_gallery</span>
+      </div>
+      <div class="shen_stat">
+        <span class="shen_stat__label">图文总数</span>
+        <span class="shen_stat__value" id="shen_gallery_total">--</span>
+      </div>
+      <div class="shen_stat">
+        <span class="shen_stat__label">数据状态</span>
+        <span class="shen_stat__value" id="shen_gallery_state">加载中</span>
+      </div>
+    </div>
+
+    <!-- 图文卡片容器 -->
+    <section class="shen_card">
+      <h2 class="shen_card__title">图文数据</h2>
+      <div class="shen_gallery-grid" id="shen_gallery_list">
+        <div class="shen_tip">正在加载图文数据...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shen_footer">
+    姓名：沈明伟 · 学号：24001010108 · 后端服务端口：8108
+  </footer>
+
+  <script src="./js/shen_gallery.js"></script>
+</body>
+</html>

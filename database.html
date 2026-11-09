@@ -1,0 +1,86 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
+
+  MySQL 数据库连接测试页：输入用户名、密码后调用后端接口，展示接口地址与返回数据
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据库连接测试 | 科技资讯全栈平台</title>
+  <link rel="stylesheet" href="./css/shen_common.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="shen_topbar">
+    <div class="shen_topbar__inner">
+      <a class="shen_topbar__brand" href="./index.html">
+        <span class="shen_topbar__logo">SHEN</span>
+        <span>科技资讯全栈平台</span>
+      </a>
+      <nav class="shen_topbar__nav">
+        <a class="shen_topbar__link" href="./index.html">首页</a>
+        <a class="shen_topbar__link is-active" href="./database.html">数据库连接</a>
+        <a class="shen_topbar__link" href="./news.html">科技新闻</a>
+        <a class="shen_topbar__link" href="./gallery.html">图文列表</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shen_main">
+    <div class="shen_page-head">
+      <h1 class="shen_page-head__title">MySQL 数据库连接测试</h1>
+      <p class="shen_page-head__desc">
+        输入 MySQL 用户名与密码，后端将建立一次临时连接并返回连接结果，默认账号为 root / root
+      </p>
+    </div>
+
+    <!-- 接口地址展示 -->
+    <section class="shen_card">
+      <h2 class="shen_card__title">后端接口地址</h2>
+      <div class="shen_api-box">
+        <span class="shen_api-box__method">POST</span>
+        <a class="shen_api-box__url" id="shen_api_url" href="http://localhost:8108/api/shen_db/connect" target="_blank">
+          http://localhost:8108/api/shen_db/connect
+        </a>
+      </div>
+    </section>
+
+    <!-- 连接表单 -->
+    <section class="shen_card">
+      <h2 class="shen_card__title">连接参数</h2>
+      <form class="shen_form" id="shen_db_form" autocomplete="off">
+        <div class="shen_form__field">
+          <label class="shen_form__label" for="shen_user_input">MySQL 用户名</label>
+          <input class="shen_form__input" id="shen_user_input" name="shen_user" type="text" value="root" placeholder="请输入数据库用户名" />
+        </div>
+        <div class="shen_form__field">
+          <label class="shen_form__label" for="shen_password_input">MySQL 密码</label>
+          <input class="shen_form__input" id="shen_password_input" name="shen_password" type="password" value="root" placeholder="请输入数据库密码" />
+        </div>
+        <div class="shen_form__actions">
+          <button class="shen_btn" id="shen_db_submit" type="submit">连接测试</button>
+          <button class="shen_btn shen_btn--ghost" id="shen_db_reset" type="button">重置为默认账号</button>
+        </div>
+      </form>
+
+      <!-- 连接结果提示 -->
+      <div class="shen_status" id="shen_db_status"></div>
+    </section>
+
+    <!-- 接口返回数据 -->
+    <section class="shen_card">
+      <h2 class="shen_card__title">接口返回数据</h2>
+      <pre class="shen_console" id="shen_db_response">暂无数据，请点击“连接测试”按钮。</pre>
+    </section>
+  </main>
+
+  <footer class="shen_footer">
+    姓名：沈明伟 · 学号：24001010108 · 后端服务端口：8108
+  </footer>
+
+  <script src="./js/shen_database.js"></script>
+</body>
+</html>
