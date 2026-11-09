@@ -1,0 +1,521 @@
+/**
+ * 姓名：【沈明伟】 | 学号：【24001010108】 |
+ * 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 全站公共样式：配色变量、基础排版、顶部导航、卡片、表单、表格与页脚
+ */
+
+/* 设计变量：深蓝 + 浅灰的科技商务配色 */
+:root {
+  --shen_color_navy: #0b2545;
+  --shen_color_navy_light: #143a6b;
+  --shen_color_blue: #2f6fb0;
+  --shen_color_blue_soft: #e8f0f9;
+  --shen_color_bg: #f4f6f9;
+  --shen_color_card: #ffffff;
+  --shen_color_text: #1f2937;
+  --shen_color_text_light: #5b6675;
+  --shen_color_border: #e2e8f0;
+  --shen_color_success: #1f8a55;
+  --shen_color_success_bg: #e7f6ee;
+  --shen_color_error: #c0392b;
+  --shen_color_error_bg: #fdecea;
+  --shen_radius: 10px;
+  --shen_shadow: 0 6px 20px rgba(11, 37, 69, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--shen_color_text);
+  background-color: var(--shen_color_bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--shen_color_blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 顶部导航栏：所有内页共用 */
+.shen_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--shen_color_navy);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.shen_topbar__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.shen_topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.shen_topbar__brand:hover {
+  text-decoration: none;
+}
+
+.shen_topbar__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: var(--shen_color_blue);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.shen_topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.shen_topbar__link {
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.shen_topbar__link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+.shen_topbar__link.is-active {
+  color: #ffffff;
+  background-color: var(--shen_color_blue);
+}
+
+/* 页面主体容器 */
+.shen_main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+}
+
+/* 页面标题区 */
+.shen_page-head {
+  margin-bottom: 22px;
+}
+
+.shen_page-head__title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  color: var(--shen_color_navy);
+  letter-spacing: 0.5px;
+}
+
+.shen_page-head__desc {
+  margin: 0;
+  color: var(--shen_color_text_light);
+  font-size: 14px;
+}
+
+/* 通用卡片 */
+.shen_card {
+  background-color: var(--shen_color_card);
+  border: 1px solid var(--shen_color_border);
+  border-radius: var(--shen_radius);
+  box-shadow: var(--shen_shadow);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+
+.shen_card__title {
+  margin: 0 0 14px;
+  font-size: 16px;
+  color: var(--shen_color_navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shen_card__title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background-color: var(--shen_color_blue);
+}
+
+/* 接口地址展示条 */
+.shen_api-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: var(--shen_color_blue_soft);
+  border: 1px dashed rgba(47, 111, 176, 0.4);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.shen_api-box__label {
+  color: var(--shen_color_text_light);
+  font-size: 13px;
+}
+
+.shen_api-box__method {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: var(--shen_color_navy);
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.shen_api-box__url {
+  font-family: Consolas, "Courier New", monospace;
+  color: var(--shen_color_navy);
+  word-break: break-all;
+}
+
+/* 状态提示条 */
+.shen_status {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: 1px solid transparent;
+}
+
+.shen_status.is-show {
+  display: block;
+}
+
+.shen_status.is-success {
+  color: var(--shen_color_success);
+  background-color: var(--shen_color_success_bg);
+  border-color: rgba(31, 138, 85, 0.25);
+}
+
+.shen_status.is-error {
+  color: var(--shen_color_error);
+  background-color: var(--shen_color_error_bg);
+  border-color: rgba(192, 57, 43, 0.25);
+}
+
+/* 表单 */
+.shen_form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.shen_form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shen_form__label {
+  font-size: 14px;
+  color: var(--shen_color_text_light);
+}
+
+.shen_form__input {
+  height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--shen_color_text);
+  background-color: #ffffff;
+  border: 1px solid var(--shen_color_border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shen_form__input:focus {
+  border-color: var(--shen_color_blue);
+  box-shadow: 0 0 0 3px rgba(47, 111, 176, 0.12);
+}
+
+.shen_form__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 按钮 */
+.shen_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 22px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: var(--shen_color_blue);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.shen_btn:hover {
+  background-color: var(--shen_color_navy_light);
+}
+
+.shen_btn:active {
+  transform: translateY(1px);
+}
+
+.shen_btn:disabled {
+  background-color: #9aa9bb;
+  cursor: not-allowed;
+}
+
+.shen_btn--ghost {
+  color: var(--shen_color_navy);
+  background-color: transparent;
+  border: 1px solid var(--shen_color_border);
+}
+
+.shen_btn--ghost:hover {
+  background-color: var(--shen_color_blue_soft);
+  color: var(--shen_color_navy);
+}
+
+/* JSON 返回结果展示 */
+.shen_console {
+  margin: 0;
+  padding: 16px;
+  max-height: 420px;
+  overflow: auto;
+  background-color: #0e1c2e;
+  color: #cfe3ff;
+  border-radius: 8px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* 数据统计条 */
+.shen_stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.shen_stat {
+  flex: 1 1 180px;
+  padding: 14px 18px;
+  background-color: #ffffff;
+  border: 1px solid var(--shen_color_border);
+  border-radius: var(--shen_radius);
+}
+
+.shen_stat__label {
+  display: block;
+  font-size: 13px;
+  color: var(--shen_color_text_light);
+}
+
+.shen_stat__value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--shen_color_navy);
+}
+
+/* 新闻列表 */
+.shen_news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shen_news-item {
+  padding: 18px 20px;
+  background-color: #ffffff;
+  border: 1px solid var(--shen_color_border);
+  border-left: 4px solid var(--shen_color_blue);
+  border-radius: 8px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.shen_news-item:hover {
+  box-shadow: var(--shen_shadow);
+  transform: translateY(-2px);
+}
+
+.shen_news-item__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.shen_news-item__title {
+  margin: 0;
+  font-size: 17px;
+  color: var(--shen_color_navy);
+}
+
+.shen_news-item__summary {
+  margin: 0 0 10px;
+  color: var(--shen_color_text_light);
+  font-size: 14px;
+}
+
+.shen_news-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: #8290a3;
+}
+
+.shen_tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: var(--shen_color_blue_soft);
+  color: var(--shen_color_blue);
+  font-size: 12px;
+}
+
+/* 图文卡片网格 */
+.shen_gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.shen_gallery-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid var(--shen_color_border);
+  border-radius: var(--shen_radius);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.shen_gallery-card:hover {
+  box-shadow: var(--shen_shadow);
+  transform: translateY(-3px);
+}
+
+.shen_gallery-card__image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background-color: #dfe6ee;
+}
+
+.shen_gallery-card__body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.shen_gallery-card__title {
+  margin: 0;
+  font-size: 16px;
+  color: var(--shen_color_navy);
+}
+
+.shen_gallery-card__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--shen_color_text_light);
+  flex: 1;
+}
+
+.shen_gallery-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: #8290a3;
+  border-top: 1px solid var(--shen_color_border);
+  padding-top: 10px;
+}
+
+/* 空状态与加载提示 */
+.shen_tip {
+  padding: 26px 16px;
+  text-align: center;
+  color: var(--shen_color_text_light);
+  font-size: 14px;
+}
+
+/* 页脚 */
+.shen_footer {
+  padding: 22px 24px 32px;
+  text-align: center;
+  font-size: 13px;
+  color: #8290a3;
+}
+
+/* 响应式适配 */
+@media (max-width: 760px) {
+  .shen_topbar__inner {
+    height: auto;
+    padding: 10px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .shen_main {
+    padding: 22px 16px 44px;
+  }
+
+  .shen_form {
+    grid-template-columns: 1fr;
+  }
+
+  .shen_page-head__title {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,127 @@
+# 数据库变更记录（shen_database.md）
+
+> 姓名：【沈明伟】 | 学号：【24001010108】 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
+>
+> 本文件按执行顺序追加记录所有建库、建表、改表与数据初始化 SQL，禁止覆盖已有内容。
+> 仅凭本文件中的 SQL 即可在新机器上完整重建本项目数据库。
+
+## 2026-11-09 初始化数据库与业务表
+
+### 1. 创建数据库
+
+```sql
+CREATE DATABASE IF NOT EXISTS shen_tech_db
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci;
+
+USE shen_tech_db;
+```
+
+### 2. 创建科技新闻表 shen_news
+
+```sql
+CREATE TABLE IF NOT EXISTS shen_news (
+  shen_news_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '新闻主键 ID',
+  shen_news_title VARCHAR(200) NOT NULL COMMENT '新闻标题',
+  shen_news_summary VARCHAR(500) NOT NULL COMMENT '新闻摘要',
+  shen_news_category VARCHAR(50) NOT NULL COMMENT '新闻分类',
+  shen_news_source VARCHAR(100) NOT NULL COMMENT '来源媒体',
+  shen_news_author VARCHAR(50) NOT NULL COMMENT '作者',
+  shen_news_url VARCHAR(500) NOT NULL COMMENT '原文链接',
+  shen_news_publish_time DATETIME NOT NULL COMMENT '发布时间',
+  shen_news_views INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '阅读量',
+  shen_news_create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '记录创建时间',
+  PRIMARY KEY (shen_news_id),
+  KEY shen_news_category_index (shen_news_category)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='科技新闻数据表';
+```
+
+### 3. 科技新闻测试数据（8 条）
+
+```sql
+INSERT INTO shen_news
+  (shen_news_title, shen_news_summary, shen_news_category, shen_news_source, shen_news_author, shen_news_url, shen_news_publish_time, shen_news_views)
+VALUES
+  ('国产开源大模型发布 3.0 版本，推理成本下降四成',
+   '新版本在中文理解与代码生成两项评测中刷新开源模型成绩，配套工具链同步开源，中小企业可低成本私有化部署。',
+   '人工智能', 'IT之家', '沈明伟', 'https://www.ithome.com/0/792/101.htm', '2026-11-08 09:30:00', 18420),
+  ('3nm 制程芯片进入量产爬坡期，AI 算力单价持续走低',
+   '多家晶圆厂公布三季度产能规划，先进制程良率改善明显，用于训练推理的加速卡交付周期由 20 周缩短至 11 周。',
+   '芯片半导体', '36氪', '李泽言', 'https://36kr.com/p/shen_news_chip_2026', '2026-11-07 14:05:00', 15360),
+  ('量子纠错实验取得突破，逻辑量子比特错误率再降一个数量级',
+   '研究团队采用表面码方案将逻辑量子比特错误率降至 10 的负六次方量级，为容错量子计算工程化提供关键验证。',
+   '量子计算', 'InfoQ', '王思远', 'https://www.infoq.cn/article/shen_news_quantum_2026', '2026-11-06 10:20:00', 9870),
+  ('云原生数据库支持向量检索，RAG 应用落地明显提速',
+   '主流云厂商在数据库内核中集成向量索引，企业无需额外搭建向量库即可完成检索增强生成应用的检索层建设。',
+   '云计算', '阿里云开发者社区', '陈欣然', 'https://developer.aliyun.com/article/shen_news_vector_db', '2026-11-05 16:40:00', 11240),
+  ('折叠屏手机三季度出货量创新高，铰链与屏幕工艺成竞争焦点',
+   '机构数据显示折叠屏在高端市场份额提升至 18%，铰链寿命与折痕控制成为用户选购的首要关注指标。',
+   '智能硬件', '新浪科技', '周子墨', 'https://tech.sina.com.cn/shen_news_fold_2026', '2026-11-04 11:15:00', 7645),
+  ('城市级自动驾驶示范区扩容，车路协同进入规模化验证阶段',
+   '新增开放测试道路 320 公里，路侧感知设备与云控平台完成联调，重点验证复杂路口与恶劣天气下的接管率。',
+   '自动驾驶', '汽车之家', '赵一鸣', 'https://www.autohome.com.cn/shen_news_ad_2026', '2026-11-03 08:50:00', 6890),
+  ('开源社区发布新型前端构建工具，冷启动速度提升三倍',
+   '工具采用增量编译与原生模块打包方案，在千级组件项目中冷启动耗时从 8 秒降低到 2.6 秒，配置复杂度同步下降。',
+   '开源技术', '开源中国', '孙可', 'https://www.oschina.net/news/shen_news_build_tool', '2026-11-02 19:30:00', 14350),
+  ('数据安全新规落地，企业零信任架构改造加速',
+   '新规明确数据分类分级与访问审计要求，多家企业启动零信任试点，身份治理与终端准入成为改造首要环节。',
+   '网络安全', '安全客', '吴桐', 'https://www.anquanke.com/post/shen_news_security_2026', '2026-11-01 13:00:00', 8720);
+```
+
+### 4. 创建图文列表数据表 shen_gallery
+
+```sql
+CREATE TABLE IF NOT EXISTS shen_gallery (
+  shen_gallery_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '图文主键 ID',
+  shen_gallery_title VARCHAR(200) NOT NULL COMMENT '图文标题',
+  shen_gallery_desc VARCHAR(500) NOT NULL COMMENT '图文描述',
+  shen_gallery_image VARCHAR(500) NOT NULL COMMENT '网络图片地址',
+  shen_gallery_tag VARCHAR(50) NOT NULL COMMENT '图文标签',
+  shen_gallery_author VARCHAR(50) NOT NULL COMMENT '作者',
+  shen_gallery_publish_date DATE NOT NULL COMMENT '发布日期',
+  shen_gallery_likes INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '点赞数',
+  shen_gallery_create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '记录创建时间',
+  PRIMARY KEY (shen_gallery_id),
+  KEY shen_gallery_tag_index (shen_gallery_tag)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='图文列数据表';
+```
+
+### 5. 图文列表测试数据（8 条）
+
+```sql
+INSERT INTO shen_gallery
+  (shen_gallery_title, shen_gallery_desc, shen_gallery_image, shen_gallery_tag, shen_gallery_author, shen_gallery_publish_date, shen_gallery_likes)
+VALUES
+  ('智能工厂里的机械臂协同作业',
+   '产线上的六轴机械臂通过边缘计算网关共享节拍数据，实现多工位协同装配，单线换型时间缩短至 12 分钟。',
+   'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=80',
+   '智能制造', '沈明伟', '2026-11-08', 386),
+  ('数据中心液冷机柜巡检',
+   '浸没式液冷机柜将单机柜功率密度提升到 40kW，运维人员通过传感器实时监控冷却液温度与流量。',
+   'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+   '云计算', '李泽言', '2026-11-07', 274),
+  ('城市夜景中的 5G 基站',
+   '宏基站与灯杆微站协同组网，在密集城区实现连续覆盖，夜间完成自动化节能调度。',
+   'https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=800&q=80',
+   '通信网络', '王思远', '2026-11-06', 198),
+  ('量子计算原型机调试现场',
+   '工程师在稀释制冷机旁校准微波控制线路，确保量子比特在毫开尔文温区保持稳定相干时间。',
+   'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80',
+   '量子计算', '陈欣然', '2026-11-05', 452),
+  ('团队协作评审产品原型',
+   '产品与技术团队围绕交互原型逐条评审需求，用看板同步开发进度与验收标准。',
+   'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
+   '团队协作', '周子墨', '2026-11-04', 531),
+  ('网络安全攻防演练现场',
+   '蓝队通过流量分析与终端溯源定位异常访问，红队则尝试绕过边界防护，演练结果直接进入整改清单。',
+   'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
+   '网络安全', '赵一鸣', '2026-11-03', 367),
+  ('新能源车路测数据采集',
+   '测试车在开放道路上采集激光雷达与摄像头融合数据，为感知算法迭代提供真实场景样本。',
+   'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80',
+   '自动驾驶', '孙可', '2026-11-02', 289),
+  ('柔性屏折叠测试实验室',
+   '屏幕样品在恒温恒湿箱中完成 30 万次折叠测试，工程师逐帧比对折痕与亮度衰减数据。',
+   'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+   '智能硬件', '吴桐', '2026-11-01', 615);
+```

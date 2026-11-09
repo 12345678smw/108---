@@ -1,0 +1,209 @@
+/**
+ * 姓名：【沈明伟】 | 学号：【24001010108】 |
+ * 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 首页专属样式：深蓝底色 + Canvas 粒子背景 + 信息卡与导航卡
+ */
+
+.shen_index-body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 15%, #143a6b 0%, #0b2545 45%, #07182b 100%);
+  color: #eaf1fa;
+}
+
+/* 背景动画画布：铺满首屏，位于内容下层 */
+.shen_canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.shen_hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 24px 30px;
+}
+
+/* 顶部品牌栏 */
+.shen_hero__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: rgba(234, 241, 250, 0.85);
+}
+
+.shen_hero__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2f6fb0, #143a6b);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* 首屏主内容 */
+.shen_hero__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0 24px;
+}
+
+.shen_hero__eyebrow {
+  margin: 0 0 14px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #7fb0e0;
+}
+
+.shen_hero__title {
+  margin: 0 0 10px;
+  font-size: 42px;
+  line-height: 1.25;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.shen_hero__subtitle {
+  margin: 0 0 30px;
+  font-size: 15px;
+  color: rgba(234, 241, 250, 0.7);
+}
+
+/* 学生信息卡 */
+.shen_info-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  max-width: 760px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+
+.shen_info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 20px;
+  background-color: rgba(7, 24, 43, 0.72);
+}
+
+.shen_info-row__label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #7fb0e0;
+}
+
+.shen_info-row__value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* 页面导航卡 */
+.shen_nav-section {
+  margin-top: 34px;
+}
+
+.shen_nav-section__title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #7fb0e0;
+}
+
+.shen_nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.shen_nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  color: #eaf1fa;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.shen_nav-card:hover {
+  color: #ffffff;
+  background-color: rgba(47, 111, 176, 0.28);
+  border-color: rgba(127, 176, 224, 0.6);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.shen_nav-card__index {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #7fb0e0;
+}
+
+.shen_nav-card__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.shen_nav-card__desc {
+  font-size: 13px;
+  color: rgba(234, 241, 250, 0.65);
+}
+
+/* 首页页脚 */
+.shen_hero__footer {
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 13px;
+  color: rgba(234, 241, 250, 0.55);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  justify-content: space-between;
+}
+
+/* 响应式适配 */
+@media (max-width: 760px) {
+  .shen_hero {
+    padding: 20px 16px 24px;
+  }
+
+  .shen_hero__title {
+    font-size: 30px;
+    letter-spacing: 1px;
+  }
+
+  .shen_info-card {
+    grid-template-columns: 1fr;
+  }
+
+  .shen_hero__footer {
+    flex-direction: column;
+  }
+}

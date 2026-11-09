@@ -1,0 +1,21 @@
+{
+  "name": "shen_tech_news_backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "姓名：沈明伟 | 学号：24001010108 | 科技新闻全栈项目后端服务",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [
+    "shen_tech_news"
+  ],
+  "author": "沈明伟",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

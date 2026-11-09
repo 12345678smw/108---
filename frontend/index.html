@@ -1,0 +1,84 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
+
+  项目首页：展示姓名、学号、项目名称、项目类别，并提供全站页面导航入口
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科技资讯全栈平台 | 沈明伟 24001010108</title>
+  <link rel="stylesheet" href="./css/shen_common.css" />
+  <link rel="stylesheet" href="./css/shen_index.css" />
+</head>
+<body class="shen_index-body">
+  <!-- Canvas 背景动画 -->
+  <canvas id="shen_canvas" class="shen_canvas"></canvas>
+
+  <div class="shen_hero">
+    <header class="shen_hero__brand">
+      <span class="shen_hero__logo">SHEN</span>
+      <span>科技资讯全栈平台</span>
+    </header>
+
+    <main class="shen_hero__main">
+      <p class="shen_hero__eyebrow">Vibe Coding · Full Stack Project</p>
+      <h1 class="shen_hero__title">科技资讯全栈平台</h1>
+      <p class="shen_hero__subtitle">
+        Node.js + Express + MySQL（RESTful + MVC） / 原生 HTML、CSS、JavaScript
+      </p>
+
+      <!-- 学生信息展示 -->
+      <section class="shen_info-card" aria-label="项目基本信息">
+        <div class="shen_info-row">
+          <span class="shen_info-row__label">姓名</span>
+          <span class="shen_info-row__value">沈明伟</span>
+        </div>
+        <div class="shen_info-row">
+          <span class="shen_info-row__label">学号</span>
+          <span class="shen_info-row__value">24001010108</span>
+        </div>
+        <div class="shen_info-row">
+          <span class="shen_info-row__label">项目名称</span>
+          <span class="shen_info-row__value">科技资讯全栈平台</span>
+        </div>
+        <div class="shen_info-row">
+          <span class="shen_info-row__label">项目类别</span>
+          <span class="shen_info-row__value">Web 全栈开发</span>
+        </div>
+      </section>
+
+      <!-- 页面导航：后续新增页面统一在此登记 -->
+      <section class="shen_nav-section">
+        <h2 class="shen_nav-section__title">页面导航</h2>
+        <nav class="shen_nav-grid">
+          <a class="shen_nav-card" href="./database.html">
+            <span class="shen_nav-card__index">01 / DATABASE</span>
+            <span class="shen_nav-card__title">数据库连接测试</span>
+            <span class="shen_nav-card__desc">输入 MySQL 用户名与密码，查看后端接口返回的连接结果</span>
+          </a>
+          <a class="shen_nav-card" href="./news.html">
+            <span class="shen_nav-card__index">02 / NEWS</span>
+            <span class="shen_nav-card__title">科技新闻列表</span>
+            <span class="shen_nav-card__desc">读取 shen_news 数据表，展示 8 条科技新闻与接口地址</span>
+          </a>
+          <a class="shen_nav-card" href="./gallery.html">
+            <span class="shen_nav-card__index">03 / GALLERY</span>
+            <span class="shen_nav-card__title">图文列表</span>
+            <span class="shen_nav-card__desc">读取 shen_gallery 数据表，以图文卡片形式展示网络图片</span>
+          </a>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="shen_hero__footer">
+      <span>姓名：沈明伟 · 学号：24001010108</span>
+      <span>后端服务端口：8108 · 接口前缀：/api/</span>
+    </footer>
+  </div>
+
+  <script src="./js/shen_canvas.js"></script>
+</body>
+</html>
