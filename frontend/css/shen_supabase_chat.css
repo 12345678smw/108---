@@ -1,0 +1,289 @@
+/**
+ * 姓名：【沈明伟】 | 学号：【24001010108】 |
+ * 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * Supabase AI 对话页面样式（shen_supabase_chat.html）
+ * 类名统一以 shen_sc- 前缀命名，复用 shen_common.css 中的配色变量
+ */
+
+.shen_sc-main {
+  max-width: 960px;
+}
+
+/* 接口信息卡片 */
+.shen_sc-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.shen_sc-meta__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.shen_sc-meta__tag {
+  flex: none;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  background-color: var(--shen_color_success);
+  border-radius: 4px;
+}
+
+.shen_sc-meta__url {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  color: var(--shen_color_navy);
+  word-break: break-all;
+}
+
+.shen_sc-meta__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  color: var(--shen_color_text_light);
+}
+
+.shen_sc-meta__stat strong {
+  color: var(--shen_color_navy);
+  font-weight: 600;
+}
+
+/* 对话面板 */
+.shen_sc-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.shen_sc-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--shen_color_border);
+}
+
+.shen_sc-panel__sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--shen_color_text_light);
+}
+
+/* 消息列表 */
+.shen_sc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 360px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: 18px 4px;
+  scroll-behavior: smooth;
+}
+
+.shen_sc-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.shen_sc-row--user {
+  flex-direction: row-reverse;
+}
+
+.shen_sc-avatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 50%;
+  color: #ffffff;
+}
+
+.shen_sc-avatar--ai {
+  background: linear-gradient(135deg, var(--shen_color_navy), var(--shen_color_blue));
+}
+
+.shen_sc-avatar--user {
+  background: linear-gradient(135deg, #3f7fc4, #6aa6e0);
+}
+
+.shen_sc-bubble {
+  max-width: 78%;
+  padding: 11px 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: 0 2px 8px rgba(11, 37, 69, 0.06);
+}
+
+.shen_sc-bubble--ai {
+  color: var(--shen_color_text);
+  background-color: #ffffff;
+  border: 1px solid var(--shen_color_border);
+  border-top-left-radius: 4px;
+}
+
+.shen_sc-bubble--user {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--shen_color_blue), #3f7fc4);
+  border-top-right-radius: 4px;
+}
+
+/* 错误提示气泡 */
+.shen_sc-bubble--error {
+  color: var(--shen_color_error);
+  background-color: var(--shen_color_error_bg);
+  border: 1px solid #f3c2bb;
+  border-top-left-radius: 4px;
+}
+
+/* 等待回复的三点动画 */
+.shen_sc-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 18px;
+}
+
+.shen_sc-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--shen_color_blue);
+  animation: shen_sc_bounce 1.2s infinite ease-in-out;
+}
+
+.shen_sc-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.shen_sc-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes shen_sc_bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* 快捷提问 */
+.shen_sc-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0 14px;
+}
+
+.shen_sc-quick__item {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--shen_color_navy_light);
+  background-color: var(--shen_color_blue_soft);
+  border: 1px solid #cfe0f3;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.shen_sc-quick__item:hover {
+  background-color: #d8e8f8;
+  transform: translateY(-1px);
+}
+
+/* 输入区 */
+.shen_sc-editor {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--shen_color_border);
+}
+
+.shen_sc-input {
+  flex: 1;
+  min-height: 54px;
+  max-height: 160px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--shen_color_text);
+  background-color: #fbfcfe;
+  border: 1px solid var(--shen_color_border);
+  border-radius: var(--shen_radius);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.shen_sc-input:focus {
+  border-color: var(--shen_color_blue);
+  box-shadow: 0 0 0 3px rgba(47, 111, 176, 0.12);
+}
+
+.shen_sc-send {
+  flex: none;
+  height: 54px;
+  padding: 0 26px;
+}
+
+.shen_sc-send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.shen_sc-tip {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--shen_color_text_light);
+}
+
+/* 窄屏适配 */
+@media (max-width: 640px) {
+  .shen_sc-main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .shen_sc-panel {
+    padding: 14px;
+  }
+
+  .shen_sc-bubble {
+    max-width: 86%;
+  }
+
+  .shen_sc-list {
+    max-height: 58vh;
+  }
+
+  .shen_sc-send {
+    padding: 0 18px;
+  }
+}

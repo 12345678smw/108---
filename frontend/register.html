@@ -1,0 +1,114 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+
+  用户注册页面
+  技术栈：HTML 表单 + DOM 操作 + JSON + AJAX(fetch) + 自定义 CSS
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户注册 | 科技资讯全栈平台</title>
+  <link rel="stylesheet" href="./css/shen_auth.css" />
+</head>
+<body class="shen_auth-body" data-page="register">
+  <!-- 顶部返回 -->
+  <header class="shen_auth-topbar">
+    <div class="shen_auth-topbar__brand">
+      <span class="shen_auth-topbar__logo">SHEN</span>
+      <span>科技资讯全栈平台</span>
+    </div>
+    <a class="shen_auth-topbar__back" href="./index.html">返回首页</a>
+  </header>
+
+  <main class="shen_auth-layout">
+    <!-- 左侧介绍 -->
+    <section class="shen_auth-intro">
+      <span class="shen_auth-intro__tag">JOIN US</span>
+      <h1 class="shen_auth-intro__title">创建账号<br />开启科技探索</h1>
+      <p class="shen_auth-intro__desc">
+        填写用户名与密码即可完成注册。密码会经过 scrypt 加盐哈希后写入数据库，注册与登录均需通过图形验证码校验。
+      </p>
+      <ul class="shen_auth-intro__list">
+        <li>用户名 4—20 位，支持字母、数字与下划线</li>
+        <li>密码 6—20 位，需同时包含字母和数字</li>
+        <li>注册成功后可直接使用新账号登录</li>
+      </ul>
+    </section>
+
+    <!-- 注册卡片 -->
+    <section class="shen_auth-card">
+      <h2 class="shen_auth-card__title">注册新账号</h2>
+      <p class="shen_auth-card__subtitle">带 * 的为必填项</p>
+
+      <form id="shen_register_form" novalidate>
+        <div class="shen_auth-field">
+          <label class="shen_auth-field__label" for="shen_register_username">用户名 *</label>
+          <div class="shen_auth-field__control">
+            <input class="shen_auth-field__input" id="shen_register_username" name="shen_username" type="text"
+              placeholder="4—20 位字母、数字或下划线" autocomplete="username" maxlength="20" />
+          </div>
+          <p class="shen_auth-field__error" id="shen_register_username_error"></p>
+        </div>
+
+        <div class="shen_auth-field">
+          <label class="shen_auth-field__label" for="shen_register_nickname">昵称（选填）</label>
+          <div class="shen_auth-field__control">
+            <input class="shen_auth-field__input" id="shen_register_nickname" name="shen_nickname" type="text"
+              placeholder="不填写则默认与用户名相同" maxlength="20" />
+          </div>
+          <p class="shen_auth-field__error" id="shen_register_nickname_error"></p>
+        </div>
+
+        <div class="shen_auth-field">
+          <label class="shen_auth-field__label" for="shen_register_password">密码 *</label>
+          <div class="shen_auth-field__control">
+            <input class="shen_auth-field__input" id="shen_register_password" name="shen_password" type="password"
+              placeholder="6—20 位，需包含字母和数字" autocomplete="new-password" maxlength="20" />
+            <button class="shen_auth-field__toggle" id="shen_register_toggle" type="button">显示</button>
+          </div>
+          <div class="shen_auth-strength">
+            <div class="shen_auth-strength__bar">
+              <div class="shen_auth-strength__fill" id="shen_register_strength_fill"></div>
+            </div>
+            <span class="shen_auth-strength__text" id="shen_register_strength_text">未输入</span>
+          </div>
+          <p class="shen_auth-field__error" id="shen_register_password_error"></p>
+        </div>
+
+        <div class="shen_auth-field">
+          <label class="shen_auth-field__label" for="shen_register_confirm">确认密码 *</label>
+          <div class="shen_auth-field__control">
+            <input class="shen_auth-field__input" id="shen_register_confirm" name="shen_confirm" type="password"
+              placeholder="请再次输入密码" autocomplete="new-password" maxlength="20" />
+            <button class="shen_auth-field__toggle" id="shen_register_confirm_toggle" type="button">显示</button>
+          </div>
+          <p class="shen_auth-field__error" id="shen_register_confirm_error"></p>
+        </div>
+
+        <div class="shen_auth-field">
+          <label class="shen_auth-field__label" for="shen_register_captcha">图形验证码 *</label>
+          <div class="shen_auth-captcha">
+            <input class="shen_auth-field__input" id="shen_register_captcha" name="shen_captcha_code" type="text"
+              placeholder="输入右侧 4 位字符" maxlength="4" autocomplete="off" />
+            <div class="shen_auth-captcha__image" id="shen_register_captcha_image" title="点击刷新验证码"></div>
+            <button class="shen_auth-captcha__refresh" id="shen_register_captcha_refresh" type="button">换一张</button>
+          </div>
+          <p class="shen_auth-field__error" id="shen_register_captcha_error"></p>
+        </div>
+
+        <button class="shen_auth-submit" id="shen_register_submit" type="submit" disabled>注 册</button>
+        <div class="shen_auth-status" id="shen_register_status"></div>
+      </form>
+
+      <p class="shen_auth-switch">已有账号？<a href="./login.html">返回登录</a></p>
+    </section>
+  </main>
+
+  <footer class="shen_auth-footer">姓名：沈明伟 · 学号：24001010108 · 接口前缀：/api/shen_auth</footer>
+
+  <script src="./js/shen_auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-12 | 大模型：DeepSeek-V4-Flash
+
+  知识库页面：文件上传、解析入库、知识库管理（列表 / 删除）与基于知识库的问答（RAG）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科技资讯知识库 | 科技资讯全栈平台</title>
+  <link rel="stylesheet" href="./css/shen_common.css" />
+  <link rel="stylesheet" href="./css/shen_chat.css" />
+  <link rel="stylesheet" href="./css/shen_knowledge.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="shen_topbar">
+    <div class="shen_topbar__inner">
+      <a class="shen_topbar__brand" href="./index.html">
+        <span class="shen_topbar__logo">SHEN</span>
+        <span>科技资讯全栈平台</span>
+      </a>
+      <nav class="shen_topbar__nav">
+        <a class="shen_topbar__link" href="./index.html">首页</a>
+        <a class="shen_topbar__link" href="./database.html">数据库连接</a>
+        <a class="shen_topbar__link" href="./news.html">科技新闻</a>
+        <a class="shen_topbar__link" href="./gallery.html">图文列表</a>
+        <a class="shen_topbar__link" href="./chat.html">AI 对话</a>
+        <a class="shen_topbar__link is-active" href="./knowledge.html">知识库</a>
+        <a class="shen_topbar__link" href="./review.html">科技评论</a>
+        <a class="shen_topbar__link" href="./recognition.html">智能识别</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shen_main">
+    <div class="shen_page-head">
+      <h1 class="shen_page-head__title">科技资讯知识库问答（RAG）</h1>
+      <p class="shen_page-head__desc">
+        面向科技资讯平台的专属问答知识库：上传平台手册、行业报告等文档后自动解析、分块并生成向量索引；提问时先检索最相关的资料片段，再由大模型基于片段作答并标注引用来源
+      </p>
+    </div>
+
+    <!-- 接口地址 -->
+    <section class="shen_card">
+      <h2 class="shen_card__title">后端接口地址</h2>
+      <div class="shen_kb_api-list">
+        <div class="shen_api-box">
+          <span class="shen_api-box__method">POST</span>
+          <a class="shen_api-box__url" id="shen_kb_api_upload" href="http://localhost:8108/api/shen_kb/upload" target="_blank">
+            http://localhost:8108/api/shen_kb/upload
+          </a>
+        </div>
+        <div class="shen_api-box">
+          <span class="shen_api-box__method">GET</span>
+          <a class="shen_api-box__url" id="shen_kb_api_documents" href="http://localhost:8108/api/shen_kb/documents" target="_blank">
+            http://localhost:8108/api/shen_kb/documents
+          </a>
+        </div>
+        <div class="shen_api-box">
+          <span class="shen_api-box__method">POST</span>
+          <a class="shen_api-box__url" id="shen_kb_api_ask" href="http://localhost:8108/api/shen_kb/ask" target="_blank">
+            http://localhost:8108/api/shen_kb/ask
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据概览 -->
+    <div class="shen_stat-row">
+      <div class="shen_stat">
+        <span class="shen_stat__label">文档总数</span>
+        <span class="shen_stat__value" id="shen_kb_doc_total">--</span>
+      </div>
+      <div class="shen_stat">
+        <span class="shen_stat__label">可用文档</span>
+        <span class="shen_stat__value" id="shen_kb_ready_total">--</span>
+      </div>
+      <div class="shen_stat">
+        <span class="shen_stat__label">知识分块</span>
+        <span class="shen_stat__value" id="shen_kb_chunk_total">--</span>
+      </div>
+    </div>
+
+    <!-- 文件上传 -->
+    <section class="shen_card">
+      <h2 class="shen_card__title">知识库文件上传</h2>
+      <div class="shen_kb-upload" id="shen_kb_dropzone">
+        <p class="shen_kb-upload__title">点击选择文件，或将文件拖拽到此处</p>
+        <p class="shen_kb-upload__desc">支持 docx / doc / pptx / ppt / pdf / txt / md，单个文件不超过 10MB</p>
+        <input class="shen_kb-upload__input" id="shen_kb_file_input" type="file" accept=".docx,.doc,.pptx,.ppt,.pdf,.txt,.md" />
+      </div>
+      <div class="shen_kb-upload__bar">
+        <span class="shen_kb-upload__name" id="shen_kb_file_name">尚未选择文件</span>
+        <button class="shen_btn" id="shen_kb_upload_btn" type="button" disabled>上传并解析</button>
+      </div>
+      <div class="shen_status" id="shen_kb_upload_status"></div>
+    </section>
+
+    <!-- 文档管理 -->
+    <section class="shen_card">
+      <h2 class="shen_card__title">知识库文档管理</h2>
+      <div class="shen_kb_table-wrap">
+        <table class="shen_kb_table">
+          <thead>
+            <tr>
+              <th>文档名称</th>
+              <th>类型</th>
+              <th>大小</th>
+              <th>分块数</th>
+              <th>状态</th>
+              <th>上传时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="shen_kb_doc_body">
+            <tr>
+              <td colspan="7" class="shen_kb_table__empty">正在加载文档列表...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 知识库问答 -->
+    <section class="shen_card shen_chat-panel">
+      <div class="shen_chat-panel__head">
+        <h2 class="shen_card__title">知识库问答</h2>
+        <button class="shen_btn shen_btn--ghost shen_chat-clear" id="shen_kb_clear" type="button">清空问答</button>
+      </div>
+
+      <div class="shen_chat-list shen_kb-chat-list" id="shen_kb_chat_list">
+        <div class="shen_chat-row shen_chat-row--ai">
+          <div class="shen_chat-avatar">AI</div>
+          <div class="shen_chat-bubble shen_chat-bubble--ai">
+            你好，我是科技资讯知识库助手。可以问我平台功能与使用方式（新闻、图文、AI 对话、知识库、评论分析），也可以问人工智能、芯片、通信、新能源等前沿科技知识，我会依据知识库文档回答并给出引用来源。
+          </div>
+        </div>
+      </div>
+
+      <!-- 示例问题：一键填入并提问 -->
+      <div class="shen_kb_examples" id="shen_kb_examples">
+        <span class="shen_kb_examples__label">试试这样问：</span>
+        <button class="shen_kb_example" type="button">知识库问答的工作原理是什么？</button>
+        <button class="shen_kb_example" type="button">平台包含哪些核心板块？</button>
+        <button class="shen_kb_example" type="button">什么是 RAG？</button>
+        <button class="shen_kb_example" type="button">科技评论分析支持多少条数据？</button>
+      </div>
+
+      <div class="shen_chat-editor">
+        <textarea class="shen_chat-input" id="shen_kb_question" rows="2" maxlength="500" placeholder="请输入平台功能或科技领域问题，Enter 发送，Shift + Enter 换行"></textarea>
+        <button class="shen_btn shen_chat-send" id="shen_kb_ask_btn" type="button">提问</button>
+      </div>
+      <p class="shen_chat-tip" id="shen_kb_tip">答案仅依据知识库中的科技文档生成，请结合引用来源核对内容。</p>
+    </section>
+  </main>
+
+  <footer class="shen_footer">
+    姓名：沈明伟 · 学号：24001010108 · 后端服务端口：8108
+  </footer>
+
+  <script src="./js/shen_knowledge.js"></script>
+</body>
+</html>

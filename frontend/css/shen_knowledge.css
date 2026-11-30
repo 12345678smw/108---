@@ -1,0 +1,264 @@
+/**
+ * 姓名：【沈明伟】 | 学号：【24001010108】 |
+ * 时间：2026-11-12 | 大模型：DeepSeek-V4-Flash
+ *
+ * 知识库页面专属样式：接口列表、上传区、文档表格与引用来源
+ */
+
+/* 接口地址纵向列表 */
+.shen_kb_api-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 上传拖拽区 */
+.shen_kb-upload {
+  position: relative;
+  padding: 30px 20px;
+  text-align: center;
+  background-color: #f8fafc;
+  border: 1px dashed rgba(47, 111, 176, 0.45);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.shen_kb-upload:hover,
+.shen_kb-upload.is-dragover {
+  border-color: var(--shen_color_blue);
+  background-color: var(--shen_color_blue_soft);
+}
+
+.shen_kb-upload__title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--shen_color_navy);
+}
+
+.shen_kb-upload__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--shen_color_text_light);
+}
+
+/* 隐藏原生文件选择框，点击整个区域时触发 */
+.shen_kb-upload__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* 上传操作栏 */
+.shen_kb-upload__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.shen_kb-upload__name {
+  font-size: 13px;
+  color: var(--shen_color_text_light);
+  word-break: break-all;
+}
+
+/* 文档表格 */
+.shen_kb_table-wrap {
+  overflow-x: auto;
+}
+
+.shen_kb_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 760px;
+}
+
+.shen_kb_table th,
+.shen_kb_table td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--shen_color_border);
+  vertical-align: middle;
+}
+
+.shen_kb_table th {
+  background-color: #f5f8fc;
+  color: var(--shen_color_navy);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.shen_kb_table tbody tr:hover {
+  background-color: #fafcff;
+}
+
+.shen_kb_table__name {
+  max-width: 320px;
+  word-break: break-all;
+  color: var(--shen_color_navy);
+}
+
+.shen_kb_table__empty {
+  text-align: center;
+  color: var(--shen_color_text_light);
+  padding: 24px 12px;
+}
+
+.shen_kb_badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.shen_kb_badge--ready {
+  color: var(--shen_color_success);
+  background-color: var(--shen_color_success_bg);
+}
+
+.shen_kb_badge--archived {
+  color: #7b8794;
+  background-color: #eef1f5;
+}
+
+.shen_kb_badge--failed {
+  color: var(--shen_color_error);
+  background-color: var(--shen_color_error_bg);
+}
+
+.shen_kb_delete {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--shen_color_error);
+  background-color: transparent;
+  border: 1px solid rgba(192, 57, 43, 0.35);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.shen_kb_delete:hover {
+  background-color: var(--shen_color_error_bg);
+}
+
+/* 问答区高度略作调整，并支持引用来源块 */
+.shen_kb-chat-list {
+  height: 420px;
+}
+
+/* 答案与引用来源的外层容器 */
+.shen_kb_answer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 78%;
+}
+
+.shen_kb_answer .shen_chat-bubble {
+  max-width: 100%;
+}
+
+.shen_kb_refs {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background-color: #fbfcfe;
+  border: 1px solid var(--shen_color_border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.shen_kb_refs__title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--shen_color_navy);
+}
+
+.shen_kb_refs__item {
+  padding: 8px 0;
+  border-top: 1px dashed var(--shen_color_border);
+}
+
+.shen_kb_refs__item:first-of-type {
+  border-top: none;
+}
+
+.shen_kb_refs__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+  color: var(--shen_color_text_light);
+}
+
+.shen_kb_refs__score {
+  color: var(--shen_color_blue);
+  white-space: nowrap;
+}
+
+.shen_kb_refs__content {
+  margin: 0;
+  color: var(--shen_color_text);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.shen_kb_refs summary {
+  cursor: pointer;
+  color: var(--shen_color_blue);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+/* 示例问题快捷按钮 */
+.shen_kb_examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.shen_kb_examples__label {
+  font-size: 12px;
+  color: var(--shen_color_text_light);
+}
+
+.shen_kb_example {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--shen_color_navy);
+  background-color: #f1f5fa;
+  border: 1px solid var(--shen_color_border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.shen_kb_example:hover {
+  background-color: var(--shen_color_blue_soft);
+  border-color: rgba(47, 111, 176, 0.45);
+}
+
+/* 响应式适配 */
+@media (max-width: 760px) {
+  .shen_kb-upload {
+    padding: 22px 14px;
+  }
+
+  .shen_kb-upload__bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

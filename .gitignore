@@ -16,3 +16,16 @@ Thumbs.db
 
 # 工具临时目录
 .screenshots/
+
+# AI 开发工具与本地产物（不参与提交与部署）
+.trae/
+.agents/
+.trae-html-share-packages/
+skills-lock.json
+body.json
+
+# 本地部署辅助文件（含 cloudflared.exe 等大文件）
+deploy/
+
+# 知识库上传的临时文件
+backend/uploads/

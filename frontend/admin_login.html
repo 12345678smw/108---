@@ -1,0 +1,86 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+
+  后台管理系统登录页（HTML 表单 + DOM + JSON + AJAX + 自定义 CSS）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台登录 | 科技资讯全栈平台</title>
+  <link rel="stylesheet" href="./css/shen_auth.css" />
+  <link rel="stylesheet" href="./css/shen_admin.css" />
+</head>
+<body class="shen_auth-body" data-page="admin-login">
+  <header class="shen_auth-topbar">
+    <div class="shen_auth-topbar__brand">
+      <span class="shen_auth-topbar__logo">SHEN</span>
+      <span>科技资讯全栈平台 · 后台管理</span>
+    </div>
+    <a class="shen_auth-topbar__back" href="./index.html">返回前台</a>
+  </header>
+
+  <main class="shen_auth-layout">
+    <section class="shen_auth-intro">
+      <span class="shen_auth-intro__tag">ADMIN CONSOLE</span>
+      <h1 class="shen_auth-intro__title">后台管理系统<br />登录验证</h1>
+      <p class="shen_auth-intro__desc">
+        后台包含仪表盘、新闻管理、图文管理与用户管理四个模块。未登录时将自动拦截管理页面与管理接口，登录后凭签名令牌访问。
+      </p>
+      <ul class="shen_auth-intro__list">
+        <li>三类实体均支持新增、删除、修改、查询</li>
+        <li>列表支持关键字搜索与服务端分页</li>
+        <li>仪表盘图表数据全部来自后端统计接口</li>
+      </ul>
+    </section>
+
+    <section class="shen_auth-card">
+      <h2 class="shen_auth-card__title">管理员登录</h2>
+      <p class="shen_auth-card__subtitle">请使用平台账号登录后台</p>
+
+      <form id="shen_admin_login_form" novalidate>
+        <div class="shen_auth-field">
+          <label class="shen_auth-field__label" for="shen_admin_username">用户名</label>
+          <div class="shen_auth-field__control">
+            <input class="shen_auth-field__input" id="shen_admin_username" type="text"
+              placeholder="请输入用户名" autocomplete="username" maxlength="20" />
+          </div>
+          <p class="shen_auth-field__error" id="shen_admin_username_error"></p>
+        </div>
+
+        <div class="shen_auth-field">
+          <label class="shen_auth-field__label" for="shen_admin_password">密码</label>
+          <div class="shen_auth-field__control">
+            <input class="shen_auth-field__input" id="shen_admin_password" type="password"
+              placeholder="请输入密码" autocomplete="current-password" maxlength="20" />
+            <button class="shen_auth-field__toggle" id="shen_admin_toggle" type="button">显示</button>
+          </div>
+          <p class="shen_auth-field__error" id="shen_admin_password_error"></p>
+        </div>
+
+        <div class="shen_auth-field">
+          <label class="shen_auth-field__label" for="shen_admin_captcha">图形验证码</label>
+          <div class="shen_auth-captcha">
+            <input class="shen_auth-field__input" id="shen_admin_captcha" type="text"
+              placeholder="输入右侧 4 位字符" maxlength="4" autocomplete="off" />
+            <div class="shen_auth-captcha__image" id="shen_admin_captcha_image" title="点击刷新验证码"></div>
+            <button class="shen_auth-captcha__refresh" id="shen_admin_captcha_refresh" type="button">换一张</button>
+          </div>
+          <p class="shen_auth-field__error" id="shen_admin_captcha_error"></p>
+        </div>
+
+        <button class="shen_auth-submit" id="shen_admin_submit" type="submit" disabled>登 录 后 台</button>
+        <div class="shen_auth-status" id="shen_admin_status"></div>
+      </form>
+
+      <p class="shen_admin-login-tip">测试账号：shen_admin / Admin@2026，或 shen_keji01 / Keji@2026</p>
+    </section>
+  </main>
+
+  <footer class="shen_auth-footer">姓名：沈明伟 · 学号：24001010108 · 接口前缀：/api/shen_admin</footer>
+
+  <script src="./js/shen_admin_login.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+
+  分类聚合页：后台接口页面（数据来自 Supabase shen_portal_page）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台接口页面 | 科技资讯全栈平台</title>
+  <link rel="stylesheet" href="./css/shen_common.css" />
+  <link rel="stylesheet" href="./css/shen_portal.css" />
+</head>
+<body class="shen_pt-body" data-shen-category="api">
+  <canvas id="shen_canvas" class="shen_canvas"></canvas>
+
+  <header class="shen_pt-topbar">
+    <a class="shen_pt-brand" href="./index.html">
+      <span class="shen_pt-brand__logo">SHEN</span>
+      <span>科技资讯全栈平台</span>
+    </a>
+    <nav class="shen_pt-nav">
+      <a class="shen_pt-nav__link" href="./index.html">首页</a>
+      <a class="shen_pt-nav__link is-active" href="./portal_api.html">后台接口页面</a>
+      <a class="shen_pt-nav__admin" href="./portal_admin.html">页面管理</a>
+    </nav>
+  </header>
+
+  <main class="shen_pt-wrap">
+    <section class="shen_pt-page-hero shen_pt-rise">
+      <a class="shen_pt-back" href="./index.html">← 返回首页</a>
+      <p class="shen_pt-eyebrow">API PAGES</p>
+      <h1 class="shen_pt-page-title">后台接口页面</h1>
+      <p class="shen_pt-page-desc">
+        由本地 Node.js + Express（端口 8108）提供 /api/ RESTful 接口，数据存储在 MySQL。
+        共 <span id="shen_pt_count">--</span>。
+      </p>
+    </section>
+
+    <div class="shen_pt-grid" id="shen_pt_grid"></div>
+    <p class="shen_pt-state" id="shen_pt_state" style="display: none;">正在读取页面数据…</p>
+  </main>
+
+  <footer class="shen_pt-footer">
+    <span>姓名：沈明伟 · 学号：24001010108 · 页面数据由 Supabase 驱动</span>
+    <span><a href="./index.html">返回导航首页</a> · <a href="./portal_admin.html">页面管理</a></span>
+  </footer>
+
+  <script src="./js/shen_canvas.js"></script>
+  <script src="./js/shen_portal_category.js"></script>
+</body>
+</html>

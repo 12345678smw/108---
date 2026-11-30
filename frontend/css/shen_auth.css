@@ -1,0 +1,462 @@
+/**
+ * 姓名：【沈明伟】 | 学号：【24001010108】 |
+ * 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 用户登录 / 注册页面样式
+ * 风格：深蓝 + 浅灰，左侧品牌介绍 + 右侧表单卡片，移动端单列
+ */
+
+/* 页面基础 */
+.shen_auth-body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b2545 0%, #13355c 55%, #1c4674 100%);
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  color: #1f2d3d;
+}
+
+/* 顶部返回栏 */
+.shen_auth-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  color: #ffffff;
+}
+
+.shen_auth-topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.shen_auth-topbar__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #0b2545;
+  background-color: #e9f1fa;
+  border-radius: 8px;
+}
+
+.shen_auth-topbar__back {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+}
+
+.shen_auth-topbar__back:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* 主体两栏布局 */
+.shen_auth-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+  max-width: 1120px;
+  margin: 24px auto 48px;
+  padding: 0 28px;
+}
+
+/* 左侧介绍 */
+.shen_auth-intro__tag {
+  display: inline-block;
+  padding: 5px 12px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #c9dcf2;
+  border: 1px solid rgba(201, 220, 242, 0.45);
+  border-radius: 999px;
+}
+
+.shen_auth-intro__title {
+  margin: 0 0 16px;
+  font-size: 34px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.shen_auth-intro__desc {
+  margin: 0 0 26px;
+  max-width: 460px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(230, 240, 252, 0.78);
+}
+
+.shen_auth-intro__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shen_auth-intro__list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: rgba(230, 240, 252, 0.85);
+}
+
+.shen_auth-intro__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  background-color: #7fb3e8;
+  border-radius: 50%;
+}
+
+/* 表单卡片 */
+.shen_auth-card {
+  padding: 32px 34px 28px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(4, 18, 38, 0.35);
+}
+
+.shen_auth-card__title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0b2545;
+}
+
+.shen_auth-card__subtitle {
+  margin: 0 0 24px;
+  font-size: 13px;
+  color: #7b8a9c;
+}
+
+/* 表单项 */
+.shen_auth-field {
+  margin-bottom: 16px;
+}
+
+.shen_auth-field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #33465c;
+}
+
+.shen_auth-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.shen_auth-field__input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #1f2d3d;
+  background-color: #f8fafc;
+  border: 1px solid #cfdae6;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.shen_auth-field__input:focus {
+  background-color: #ffffff;
+  border-color: #2f6fb0;
+  box-shadow: 0 0 0 3px rgba(47, 111, 176, 0.14);
+}
+
+.shen_auth-field__input.is-invalid {
+  border-color: #d64545;
+  background-color: #fff7f7;
+}
+
+.shen_auth-field__input.is-valid {
+  border-color: #2f9e63;
+}
+
+/* 密码显示切换按钮 */
+.shen_auth-field__toggle {
+  position: absolute;
+  right: 6px;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #2f6fb0;
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.shen_auth-field__toggle:hover {
+  background-color: #eef4fb;
+}
+
+/* 校验提示 */
+.shen_auth-field__error {
+  min-height: 16px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #d64545;
+}
+
+/* 密码强度条 */
+.shen_auth-strength {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.shen_auth-strength__bar {
+  flex: 1;
+  height: 5px;
+  background-color: #e6edf5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.shen_auth-strength__fill {
+  width: 0;
+  height: 100%;
+  background-color: #d64545;
+  border-radius: 999px;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.shen_auth-strength__text {
+  min-width: 52px;
+  font-size: 12px;
+  color: #7b8a9c;
+  text-align: right;
+}
+
+/* 验证码 */
+.shen_auth-captcha {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.shen_auth-captcha .shen_auth-field__input {
+  flex: 1;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.shen_auth-captcha__image {
+  width: 120px;
+  height: 42px;
+  border: 1px solid #cfdae6;
+  border-radius: 8px;
+  background-color: #f5f8fc;
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.shen_auth-captcha__image svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shen_auth-captcha__refresh {
+  height: 42px;
+  padding: 0 12px;
+  font-size: 12px;
+  color: #2f6fb0;
+  background-color: #eef4fb;
+  border: 1px solid #d4e2f0;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.shen_auth-captcha__refresh:hover {
+  background-color: #ddebfa;
+}
+
+/* 提交按钮 */
+.shen_auth-submit {
+  width: 100%;
+  height: 44px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ffffff;
+  background-color: #2f6fb0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.shen_auth-submit:hover:enabled {
+  background-color: #265d95;
+}
+
+.shen_auth-submit:disabled {
+  background-color: #9db4cc;
+  cursor: not-allowed;
+}
+
+/* 状态提示 */
+.shen_auth-status {
+  display: none;
+  margin-top: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  border-radius: 8px;
+}
+
+.shen_auth-status.is-show {
+  display: block;
+}
+
+.shen_auth-status.is-success {
+  color: #1e6b45;
+  background-color: #eaf7f0;
+  border: 1px solid #b9e3cc;
+}
+
+.shen_auth-status.is-error {
+  color: #a12f2f;
+  background-color: #fdf0f0;
+  border: 1px solid #f0c8c8;
+}
+
+/* 底部切换链接 */
+.shen_auth-switch {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: #7b8a9c;
+  text-align: center;
+}
+
+.shen_auth-switch a {
+  color: #2f6fb0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shen_auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* 已登录面板 */
+.shen_auth-user {
+  display: none;
+  text-align: center;
+}
+
+.shen_auth-user.is-show {
+  display: block;
+}
+
+.shen_auth-user__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2f6fb0, #5590cc);
+  border-radius: 50%;
+}
+
+.shen_auth-user__name {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0b2545;
+}
+
+.shen_auth-user__meta {
+  margin: 0 0 20px;
+  font-size: 12px;
+  color: #7b8a9c;
+}
+
+.shen_auth-user__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.shen_auth-user__btn {
+  height: 40px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2f6fb0;
+  background-color: #eef4fb;
+  border: 1px solid #d4e2f0;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.shen_auth-user__btn--primary {
+  color: #ffffff;
+  background-color: #2f6fb0;
+  border-color: #2f6fb0;
+}
+
+.shen_auth-user__btn:hover {
+  opacity: 0.9;
+}
+
+/* 底部说明 */
+.shen_auth-footer {
+  padding: 0 0 28px;
+  font-size: 12px;
+  color: rgba(230, 240, 252, 0.55);
+  text-align: center;
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+  .shen_auth-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 12px;
+  }
+
+  .shen_auth-intro__title {
+    font-size: 26px;
+  }
+
+  .shen_auth-intro__list {
+    display: none;
+  }
+
+  .shen_auth-card {
+    padding: 26px 22px;
+  }
+}

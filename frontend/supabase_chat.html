@@ -1,0 +1,102 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+
+  Supabase AI 对话页面：浏览器直接调用 Supabase Edge Function（shen-ai-chat），
+  大模型 API Key 只保存在 Edge Function 的环境变量中，不暴露给前端。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supabase AI 对话 | 科技资讯全栈平台</title>
+  <link rel="stylesheet" href="./css/shen_common.css" />
+  <link rel="stylesheet" href="./css/shen_supabase_chat.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="shen_topbar">
+    <div class="shen_topbar__inner">
+      <a class="shen_topbar__brand" href="./index.html">
+        <span class="shen_topbar__logo">SHEN</span>
+        <span>科技资讯全栈平台</span>
+      </a>
+      <nav class="shen_topbar__nav">
+        <a class="shen_topbar__link" href="./index.html">首页</a>
+        <a class="shen_topbar__link" href="./ai_news.html">AI 新闻</a>
+        <a class="shen_topbar__link is-active" href="./supabase_chat.html">Supabase 对话</a>
+        <a class="shen_topbar__link" href="./chat.html">AI 对话</a>
+        <a class="shen_topbar__link" href="./knowledge.html">知识库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shen_main shen_sc-main">
+    <div class="shen_page-head">
+      <h1 class="shen_page-head__title">Supabase AI 对话</h1>
+      <p class="shen_page-head__desc">
+        前端通过 fetch 调用 Supabase Edge Function，由函数内部请求大模型接口；API Key 仅存放在函数环境变量中。
+      </p>
+    </div>
+
+    <!-- 接口信息 -->
+    <section class="shen_card shen_sc-meta">
+      <div class="shen_sc-meta__row">
+        <span class="shen_sc-meta__tag">EDGE FUNCTION</span>
+        <code class="shen_sc-meta__url" id="shen_sc_endpoint">https://ahynnlhikingjluqiasl.supabase.co/functions/v1/shen-ai-chat</code>
+      </div>
+      <div class="shen_sc-meta__stats">
+        <span class="shen_sc-meta__stat">模型：<strong id="shen_sc_model">deepseek-ai/DeepSeek-V4-Flash</strong></span>
+        <span class="shen_sc-meta__stat">轮次：<strong id="shen_sc_round">0</strong></span>
+        <span class="shen_sc-meta__stat">耗时：<strong id="shen_sc_duration">--</strong></span>
+        <span class="shen_sc-meta__stat">Tokens：<strong id="shen_sc_tokens">--</strong></span>
+      </div>
+    </section>
+
+    <!-- 对话窗口 -->
+    <section class="shen_card shen_sc-panel">
+      <div class="shen_sc-panel__head">
+        <div>
+          <h2 class="shen_card__title">对话窗口</h2>
+          <p class="shen_sc-panel__sub">支持多轮上下文，发送与返回的数据会完整输出到浏览器控制台</p>
+        </div>
+        <button class="shen_btn shen_btn--ghost" id="shen_sc_clear" type="button">清空对话</button>
+      </div>
+
+      <div class="shen_sc-list" id="shen_sc_list">
+        <div class="shen_sc-row shen_sc-row--ai">
+          <div class="shen_sc-avatar shen_sc-avatar--ai">AI</div>
+          <div class="shen_sc-bubble shen_sc-bubble--ai">
+            你好，我是运行在 Supabase Edge Function 上的 AI 助手，可以解答科技资讯、编程开发与平台使用相关问题。
+          </div>
+        </div>
+      </div>
+
+      <!-- 快捷提问 -->
+      <div class="shen_sc-quick" id="shen_sc_quick">
+        <button class="shen_sc-quick__item" type="button">用三句话介绍 Supabase Edge Function</button>
+        <button class="shen_sc-quick__item" type="button">如何在前端安全地调用大模型接口？</button>
+        <button class="shen_sc-quick__item" type="button">用 JavaScript 写一个数组去重函数</button>
+        <button class="shen_sc-quick__item" type="button">介绍 2026 年 AI 芯片的发展趋势</button>
+      </div>
+
+      <div class="shen_sc-editor">
+        <textarea class="shen_sc-input" id="shen_sc_input" rows="2" maxlength="4000"
+          placeholder="请输入问题，Enter 发送，Shift + Enter 换行"></textarea>
+        <button class="shen_btn shen_sc-send" id="shen_sc_send" type="button">发送</button>
+      </div>
+      <div class="shen_sc-tip">
+        <span id="shen_sc_status">就绪</span>
+        <span id="shen_sc_counter">0 / 4000</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shen_footer">
+    姓名：沈明伟 · 学号：24001010108 · 大模型调用：Supabase Edge Function（Deno）
+  </footer>
+
+  <script src="./js/shen_supabase_chat.js"></script>
+</body>
+</html>

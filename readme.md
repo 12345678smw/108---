@@ -14,6 +14,17 @@
 | frontend/database.html | MySQL 连接测试：输入用户名、密码，查看接口返回 |
 | frontend/news.html | 科技新闻列表：读取 shen_news 表 |
 | frontend/gallery.html | 图文列表：读取 shen_gallery 表 |
+| frontend/chat.html | AI 智能对话：后端代理调用硅基流动大模型 |
+| frontend/knowledge.html | 知识库问答（RAG）：文件上传、解析入库、文档管理与知识库问答 |
+| frontend/review.html | 科技资讯评论情感分析：上传科技评论 Excel，大模型分类好评 / 中评 / 差评，饼状图与精选评论 |
+| frontend/recognition.html | 智能识别：麦克风录音或上传音频转文字、图片目标检测（类别 / 置信度 / 坐标），全链路控制台日志 |
+| frontend/login.html | 用户登录：实时表单校验、图形验证码、签名令牌持久化登录状态 |
+| frontend/register.html | 用户注册：密码强度提示、scrypt 加密存储、重复用户名校验 |
+| frontend/admin_login.html | 后台登录：登录鉴权入口，未登录访问后台自动跳转至此 |
+| frontend/admin.html | 后台仪表盘：统计卡片 + 4 个 Canvas 图表（分类柱状、格式环形、注册折线、阅读量条形） |
+| frontend/admin_news.html | 新闻管理：列表 / 搜索 / 分页 / 详情 / 新增 / 编辑 / 删除 |
+| frontend/admin_gallery.html | 图文管理：列表 / 搜索 / 分页 / 详情 / 新增 / 编辑 / 删除 |
+| frontend/admin_users.html | 用户管理：列表 / 搜索 / 分页 / 详情 / 新增 / 编辑 / 删除（密码加密存储） |
 
 ## 启动方式
 

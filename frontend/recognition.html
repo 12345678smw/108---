@@ -1,0 +1,140 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-16 | 大模型：DeepSeek-V4.1-Flash
+
+  智能识别页面：语音识别（音频转文字）+ 图像识别（目标检测与坐标标注）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能识别（语音 / 图像） | 科技资讯全栈平台</title>
+  <link rel="stylesheet" href="./css/shen_common.css" />
+  <link rel="stylesheet" href="./css/shen_recognition.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="shen_topbar">
+    <div class="shen_topbar__inner">
+      <a class="shen_topbar__brand" href="./index.html">
+        <span class="shen_topbar__logo">SHEN</span>
+        <span>科技资讯全栈平台</span>
+      </a>
+      <nav class="shen_topbar__nav">
+        <a class="shen_topbar__link" href="./index.html">首页</a>
+        <a class="shen_topbar__link" href="./database.html">数据库连接</a>
+        <a class="shen_topbar__link" href="./news.html">科技新闻</a>
+        <a class="shen_topbar__link" href="./gallery.html">图文列表</a>
+        <a class="shen_topbar__link" href="./chat.html">AI 对话</a>
+        <a class="shen_topbar__link" href="./knowledge.html">知识库</a>
+        <a class="shen_topbar__link" href="./review.html">科技评论</a>
+        <a class="shen_topbar__link is-active" href="./recognition.html">智能识别</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shen_main">
+    <div class="shen_page-head">
+      <h1 class="shen_page-head__title">智能识别（语音 / 图像）</h1>
+      <p class="shen_page-head__desc">
+        语音识别基于 SenseVoiceSmall 将音频转写为文字；图像识别基于 Qwen3-VL 检测主要目标并返回类别、置信度与像素坐标。所有接收、处理、发送节点的日志都会输出到浏览器与服务端控制台
+      </p>
+    </div>
+
+    <!-- 接口地址 -->
+    <section class="shen_card">
+      <h2 class="shen_card__title">后端接口地址</h2>
+      <div class="shen_api-box">
+        <span class="shen_api-box__method">POST</span>
+        <a class="shen_api-box__url" id="shen_voice_api" href="http://localhost:8108/api/shen_recognition/voice" target="_blank">
+          http://localhost:8108/api/shen_recognition/voice
+        </a>
+      </div>
+      <div class="shen_api-box">
+        <span class="shen_api-box__method">POST</span>
+        <a class="shen_api-box__url" id="shen_image_api" href="http://localhost:8108/api/shen_recognition/image" target="_blank">
+          http://localhost:8108/api/shen_recognition/image
+        </a>
+      </div>
+    </section>
+
+    <div class="shen_recognition-grid">
+      <!-- 语音识别 -->
+      <section class="shen_card">
+        <h2 class="shen_card__title">语音识别</h2>
+        <div class="shen_recognition-drop" id="shen_voice_drop">
+          <p class="shen_recognition-drop__title">点击选择音频文件，或拖拽到此处</p>
+          <p class="shen_recognition-drop__desc">支持 wav / mp3 / m4a / flac / ogg / aac / webm，≤10MB</p>
+          <p class="shen_recognition-drop__desc">
+            没有音频？<a href="./samples/shen_voice_demo.wav" download>下载示例音频</a>
+          </p>
+          <input class="shen_recognition-drop__input" id="shen_voice_file" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.aac,.webm" />
+        </div>
+        <div class="shen_recognition-bar">
+          <span class="shen_recognition-name" id="shen_voice_name">尚未选择文件</span>
+          <div class="shen_recognition-actions">
+            <button class="shen_btn shen_recognition-record" id="shen_voice_record" type="button">开始录音</button>
+            <button class="shen_btn" id="shen_voice_btn" type="button" disabled>开始识别</button>
+          </div>
+        </div>
+        <p class="shen_recognition-record-tip" id="shen_voice_record_tip">
+          也可以直接使用麦克风录音，停止后自动生成 WAV 待识别音频（最长 90 秒）
+        </p>
+        <div class="shen_status" id="shen_voice_status"></div>
+
+        <div class="shen_recognition-result" id="shen_voice_result" hidden>
+          <p class="shen_recognition-result__label">识别文本</p>
+          <p class="shen_recognition-text" id="shen_voice_text"></p>
+          <dl class="shen_recognition-meta" id="shen_voice_meta"></dl>
+        </div>
+      </section>
+
+      <!-- 图像识别 -->
+      <section class="shen_card">
+        <h2 class="shen_card__title">图像识别</h2>
+        <div class="shen_recognition-drop" id="shen_image_drop">
+          <p class="shen_recognition-drop__title">点击选择图片，或拖拽到此处</p>
+          <p class="shen_recognition-drop__desc">支持 jpg / jpeg / png / webp / bmp，≤5MB</p>
+          <p class="shen_recognition-drop__desc">
+            没有图片？<a href="./samples/shen_image_demo.jpg" download>下载示例图片</a>
+          </p>
+          <input class="shen_recognition-drop__input" id="shen_image_file" type="file" accept="image/*" />
+        </div>
+        <div class="shen_recognition-bar">
+          <span class="shen_recognition-name" id="shen_image_name">尚未选择图片</span>
+          <button class="shen_btn" id="shen_image_btn" type="button" disabled>开始识别</button>
+        </div>
+        <div class="shen_status" id="shen_image_status"></div>
+
+        <div class="shen_recognition-result" id="shen_image_result" hidden>
+          <canvas id="shen_image_canvas"></canvas>
+          <p class="shen_recognition-result__label">检测结果</p>
+          <p class="shen_recognition-desc" id="shen_image_desc"></p>
+          <table class="shen_recognition-table">
+            <thead>
+              <tr>
+                <th>目标类别</th>
+                <th>置信度</th>
+                <th>坐标 (x1, y1, x2, y2)</th>
+              </tr>
+            </thead>
+            <tbody id="shen_image_tbody"></tbody>
+          </table>
+          <dl class="shen_recognition-meta" id="shen_image_meta"></dl>
+        </div>
+      </section>
+    </div>
+
+    <p class="shen_recognition-tip">
+      提示：识别过程与结果同时输出到浏览器控制台（F12 → Console）和服务端控制台；图像置信度为视觉模型的估计值，坐标基于原图像素。
+    </p>
+  </main>
+
+  <footer class="shen_footer">
+    姓名：沈明伟 · 学号：24001010108 · 后端服务端口：8108
+  </footer>
+
+  <script src="./js/shen_recognition.js"></script>
+</body>
+</html>

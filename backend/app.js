@@ -15,6 +15,12 @@ const { shen_db_config } = require('./config/shen_db');
 const shen_db_router = require('./routes/shen_db_route');
 const shen_news_router = require('./routes/shen_news_route');
 const shen_gallery_router = require('./routes/shen_gallery_route');
+const shen_chat_router = require('./routes/shen_chat_route');
+const shen_kb_router = require('./routes/shen_kb_route');
+const shen_review_router = require('./routes/shen_review_route');
+const shen_recognition_router = require('./routes/shen_recognition_route');
+const shen_auth_router = require('./routes/shen_auth_route');
+const shen_admin_router = require('./routes/shen_admin_route');
 
 const shen_app = express();
 const shen_port = Number(process.env.PORT) || 8108;
@@ -31,6 +37,12 @@ shen_app.use(express.static(path.join(__dirname, '..', 'frontend')));
 shen_app.use('/api/shen_db', shen_db_router);
 shen_app.use('/api/shen_news', shen_news_router);
 shen_app.use('/api/shen_gallery', shen_gallery_router);
+shen_app.use('/api/shen_chat', shen_chat_router);
+shen_app.use('/api/shen_kb', shen_kb_router);
+shen_app.use('/api/shen_review', shen_review_router);
+shen_app.use('/api/shen_recognition', shen_recognition_router);
+shen_app.use('/api/shen_auth', shen_auth_router);
+shen_app.use('/api/shen_admin', shen_admin_router);
 
 // 接口 404 处理：保持统一 JSON 响应格式
 shen_app.use('/api', (req, res) => {

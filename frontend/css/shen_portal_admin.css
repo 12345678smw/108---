@@ -1,0 +1,421 @@
+/**
+ * 姓名：【沈明伟】 | 学号：【24001010108】 |
+ * 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 页面导航管理页样式（portal_admin.html）
+ * 依赖 shen_portal.css 的顶部导航与基础变量；类名统一 shen_pta- 前缀
+ */
+
+.shen_pta-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px 24px 40px;
+}
+
+/* 顶部标题 */
+.shen_pta-head {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.shen_pta-title {
+  margin: 0 0 6px;
+  font-size: clamp(26px, 3.6vw, 36px);
+  color: #ffffff;
+}
+
+.shen_pta-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #9fb6cd;
+}
+
+.shen_pta-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shen_pta-stat {
+  padding: 7px 12px;
+  font-size: 12.5px;
+  color: rgba(232, 241, 251, 0.82);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  border-radius: 10px;
+}
+
+.shen_pta-stat strong {
+  margin-left: 4px;
+  color: #7dd3fc;
+}
+
+/* 表单面板 */
+.shen_pta-panel {
+  padding: 22px;
+  background-color: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.shen_pta-panel__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  font-size: 16px;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.12);
+}
+
+.shen_pta-mode {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #7dd3fc;
+}
+
+.shen_pta-field {
+  margin-bottom: 13px;
+}
+
+.shen_pta-field label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  color: rgba(210, 228, 243, 0.8);
+}
+
+.shen_pta-field input[type="text"],
+.shen_pta-field textarea,
+.shen_pta-field select,
+.shen_pta-field input[type="number"] {
+  width: 100%;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #eaf5ff;
+  background-color: rgba(4, 18, 31, 0.42);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.shen_pta-field textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+.shen_pta-field input:focus,
+.shen_pta-field textarea:focus,
+.shen_pta-field select:focus {
+  border-color: rgba(125, 211, 252, 0.62);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.shen_pta-field select option {
+  color: #0b2545;
+}
+
+.shen_pta-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.shen_pta-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 14px;
+  font-size: 13px;
+  color: rgba(210, 228, 243, 0.82);
+}
+
+.shen_pta-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: #38bdf8;
+}
+
+.shen_pta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 6px;
+}
+
+.shen_pta-btn {
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #04121f;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.shen_pta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(56, 189, 248, 0.24);
+}
+
+.shen_pta-btn--ghost {
+  color: #d8ecfb;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(125, 211, 252, 0.26);
+}
+
+.shen_pta-btn--ghost:hover {
+  box-shadow: none;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.shen_pta-btn--danger {
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+}
+
+.shen_pta-btn--small {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+/* 列表区 */
+.shen_pta-list-panel {
+  padding: 22px;
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(125, 211, 252, 0.14);
+  border-radius: 18px;
+}
+
+.shen_pta-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.shen_pta-toolbar__title {
+  margin: 0;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.shen_pta-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shen_pta-filter button {
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 12px;
+  color: rgba(210, 228, 243, 0.76);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(125, 211, 252, 0.16);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.shen_pta-filter button:hover {
+  color: #ffffff;
+  border-color: rgba(125, 211, 252, 0.4);
+}
+
+.shen_pta-filter button.is-active {
+  color: #04121f;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+  border-color: transparent;
+}
+
+/* 表格 */
+.shen_pta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.shen_pta-table th {
+  padding: 9px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-align: left;
+  color: rgba(159, 182, 205, 0.8);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+}
+
+.shen_pta-table td {
+  padding: 11px 10px;
+  color: rgba(220, 235, 248, 0.86);
+  vertical-align: middle;
+  border-bottom: 1px dashed rgba(125, 211, 252, 0.1);
+}
+
+.shen_pta-table tr:hover td {
+  background-color: rgba(56, 189, 248, 0.05);
+}
+
+.shen_pta-table__title {
+  display: block;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.shen_pta-table__url {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: rgba(125, 211, 252, 0.62);
+  word-break: break-all;
+}
+
+.shen_pta-table__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.shen_pta-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: 999px;
+}
+
+.shen_pta-tag--frontend {
+  color: #7dd3fc;
+  background-color: rgba(56, 189, 248, 0.14);
+}
+
+.shen_pta-tag--supabase {
+  color: #5eead4;
+  background-color: rgba(45, 212, 191, 0.14);
+}
+
+.shen_pta-tag--api {
+  color: #c4b5fd;
+  background-color: rgba(167, 139, 250, 0.14);
+}
+
+.shen_pta-tag--active {
+  color: #86efac;
+  background-color: rgba(34, 197, 94, 0.14);
+}
+
+.shen_pta-tag--hidden {
+  color: #cbd5e1;
+  background-color: rgba(148, 163, 184, 0.16);
+}
+
+.shen_pta-tag--featured {
+  color: #3b2a00;
+  background: linear-gradient(135deg, #fde68a, #fbbf24);
+}
+
+.shen_pta-state {
+  padding: 30px 16px;
+  text-align: center;
+  font-size: 13.5px;
+  color: rgba(190, 210, 228, 0.72);
+}
+
+.shen_pta-state--error {
+  color: #fca5a5;
+}
+
+/* 提示条 */
+.shen_pta-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  z-index: 60;
+  padding: 10px 18px;
+  font-size: 13.5px;
+  color: #04121f;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+  border-radius: 10px;
+  box-shadow: 0 14px 30px rgba(2, 10, 22, 0.4);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.shen_pta-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.shen_pta-toast--error {
+  color: #fee2e2;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+  .shen_pta-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .shen_pta-layout {
+    padding: 88px 14px 34px;
+  }
+
+  .shen_pta-panel,
+  .shen_pta-list-panel {
+    padding: 16px;
+  }
+
+  .shen_pta-table thead {
+    display: none;
+  }
+
+  .shen_pta-table tr {
+    display: block;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(125, 211, 252, 0.14);
+  }
+
+  .shen_pta-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    border: none;
+  }
+
+  .shen_pta-table td::before {
+    content: attr(data-label);
+    flex: none;
+    font-size: 11.5px;
+    color: rgba(159, 182, 205, 0.72);
+  }
+}
