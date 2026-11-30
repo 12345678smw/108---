@@ -1,0 +1,285 @@
+/**
+ * 姓名：【沈明伟】 | 学号：【24001010108】 |
+ * 时间：2026-11-16 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 科技资讯评论情感分析页面样式：上传区、饼图与图例、精选评论、明细表格
+ */
+
+/* 示例文件列表 */
+.shen_sample-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.shen_sample {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background-color: #f8fafc;
+  border: 1px solid var(--shen_color_border);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.shen_sample:hover {
+  border-color: rgba(47, 111, 176, 0.5);
+  background-color: var(--shen_color_blue_soft);
+}
+
+.shen_sample__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--shen_color_navy);
+}
+
+.shen_sample__meta {
+  font-size: 12px;
+  color: var(--shen_color_text_light);
+}
+
+.shen_review-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--shen_color_text_light);
+  line-height: 1.7;
+}
+
+/* 上传区 */
+.shen_review-upload {
+  position: relative;
+  padding: 30px 20px;
+  text-align: center;
+  background-color: #f8fafc;
+  border: 1px dashed rgba(47, 111, 176, 0.45);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.shen_review-upload:hover,
+.shen_review-upload.is-dragover {
+  border-color: var(--shen_color_blue);
+  background-color: var(--shen_color_blue_soft);
+}
+
+.shen_review-upload__title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--shen_color_navy);
+}
+
+.shen_review-upload__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--shen_color_text_light);
+}
+
+.shen_review-upload__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.shen_review-upload__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.shen_review-upload__name {
+  font-size: 13px;
+  color: var(--shen_color_text_light);
+  word-break: break-all;
+}
+
+/* 饼图与图例 */
+.shen_review-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+#shen_review_canvas {
+  width: 320px;
+  height: 320px;
+  max-width: 100%;
+}
+
+.shen_review-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 220px;
+}
+
+.shen_review-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: #f8fafc;
+  border: 1px solid var(--shen_color_border);
+  border-radius: 9px;
+}
+
+.shen_review-legend__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.shen_review-legend__label {
+  flex: 1;
+  font-size: 14px;
+  color: var(--shen_color_navy);
+}
+
+.shen_review-legend__value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--shen_color_navy);
+}
+
+.shen_review-legend__percent {
+  font-size: 12px;
+  color: var(--shen_color_text_light);
+  min-width: 52px;
+  text-align: right;
+}
+
+/* 情感标签 */
+.shen_review-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.shen_review-badge--good {
+  color: #1f6b4e;
+  background-color: #e6f4ed;
+}
+
+.shen_review-badge--mid {
+  color: #8a6d10;
+  background-color: #fbf3da;
+}
+
+.shen_review-badge--bad {
+  color: var(--shen_color_error);
+  background-color: var(--shen_color_error_bg);
+}
+
+/* 精选评论卡片 */
+.shen_review-featured {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.shen_review-featured__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  background-color: #fbfcfe;
+  border: 1px solid var(--shen_color_border);
+  border-radius: 10px;
+}
+
+.shen_review-featured__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shen_review-featured__user {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--shen_color_navy);
+}
+
+.shen_review-featured__content {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--shen_color_text);
+}
+
+.shen_review-featured__reason {
+  margin: 0;
+  font-size: 12px;
+  color: var(--shen_color_text_light);
+}
+
+/* 明细表格 */
+.shen_review-table-wrap {
+  overflow-x: auto;
+}
+
+.shen_review-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 820px;
+}
+
+.shen_review-table th,
+.shen_review-table td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--shen_color_border);
+  vertical-align: top;
+}
+
+.shen_review-table th {
+  background-color: #f5f8fc;
+  color: var(--shen_color_navy);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.shen_review-table tbody tr:hover {
+  background-color: #fafcff;
+}
+
+.shen_review-table__content {
+  max-width: 460px;
+  line-height: 1.7;
+  color: var(--shen_color_text);
+}
+
+.shen_review-table__reason {
+  color: var(--shen_color_text_light);
+  min-width: 140px;
+}
+
+/* 响应式适配 */
+@media (max-width: 900px) {
+  .shen_sample-list {
+    grid-template-columns: 1fr;
+  }
+
+  .shen_review-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .shen_review-chart {
+    gap: 24px;
+  }
+}

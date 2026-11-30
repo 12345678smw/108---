@@ -1,0 +1,102 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+
+  用户登录页面
+  技术栈：HTML 表单 + DOM 操作 + JSON + AJAX(fetch) + 自定义 CSS
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户登录 | 科技资讯全栈平台</title>
+  <link rel="stylesheet" href="./css/shen_auth.css" />
+</head>
+<body class="shen_auth-body" data-page="login">
+  <!-- 顶部返回 -->
+  <header class="shen_auth-topbar">
+    <div class="shen_auth-topbar__brand">
+      <span class="shen_auth-topbar__logo">SHEN</span>
+      <span>科技资讯全栈平台</span>
+    </div>
+    <a class="shen_auth-topbar__back" href="./index.html">返回首页</a>
+  </header>
+
+  <main class="shen_auth-layout">
+    <!-- 左侧介绍 -->
+    <section class="shen_auth-intro">
+      <span class="shen_auth-intro__tag">ACCOUNT</span>
+      <h1 class="shen_auth-intro__title">登录账号<br />继续你的科技阅读</h1>
+      <p class="shen_auth-intro__desc">
+        登录后可保持会话状态，刷新页面或重新打开浏览器仍可识别身份。系统采用 scrypt 加盐哈希保存密码，并配合图形验证码防止暴力尝试。
+      </p>
+      <ul class="shen_auth-intro__list">
+        <li>登录状态基于签名令牌，本地持久保存 7 天</li>
+        <li>密码仅保存加密哈希，不存储明文</li>
+        <li>验证码一次性使用，5 分钟内有效</li>
+      </ul>
+    </section>
+
+    <!-- 登录卡片 -->
+    <section class="shen_auth-card">
+      <div id="shen_login_form_wrap">
+        <h2 class="shen_auth-card__title">账号登录</h2>
+        <p class="shen_auth-card__subtitle">请输入用户名、密码与验证码</p>
+
+        <form id="shen_login_form" novalidate>
+          <div class="shen_auth-field">
+            <label class="shen_auth-field__label" for="shen_login_username">用户名</label>
+            <div class="shen_auth-field__control">
+              <input class="shen_auth-field__input" id="shen_login_username" name="shen_username" type="text"
+                placeholder="4—20 位字母、数字或下划线" autocomplete="username" maxlength="20" />
+            </div>
+            <p class="shen_auth-field__error" id="shen_login_username_error"></p>
+          </div>
+
+          <div class="shen_auth-field">
+            <label class="shen_auth-field__label" for="shen_login_password">密码</label>
+            <div class="shen_auth-field__control">
+              <input class="shen_auth-field__input" id="shen_login_password" name="shen_password" type="password"
+                placeholder="请输入密码" autocomplete="current-password" maxlength="20" />
+              <button class="shen_auth-field__toggle" id="shen_login_toggle" type="button">显示</button>
+            </div>
+            <p class="shen_auth-field__error" id="shen_login_password_error"></p>
+          </div>
+
+          <div class="shen_auth-field">
+            <label class="shen_auth-field__label" for="shen_login_captcha">图形验证码</label>
+            <div class="shen_auth-captcha">
+              <input class="shen_auth-field__input" id="shen_login_captcha" name="shen_captcha_code" type="text"
+                placeholder="输入右侧 4 位字符" maxlength="4" autocomplete="off" />
+              <div class="shen_auth-captcha__image" id="shen_login_captcha_image" title="点击刷新验证码"></div>
+              <button class="shen_auth-captcha__refresh" id="shen_login_captcha_refresh" type="button">换一张</button>
+            </div>
+            <p class="shen_auth-field__error" id="shen_login_captcha_error"></p>
+          </div>
+
+          <button class="shen_auth-submit" id="shen_login_submit" type="submit" disabled>登 录</button>
+          <div class="shen_auth-status" id="shen_login_status"></div>
+        </form>
+
+        <p class="shen_auth-switch">还没有账号？<a href="./register.html">立即注册</a></p>
+      </div>
+
+      <!-- 已登录面板 -->
+      <div class="shen_auth-user" id="shen_login_user">
+        <div class="shen_auth-user__avatar" id="shen_login_avatar">沈</div>
+        <h2 class="shen_auth-user__name" id="shen_login_user_name">已登录</h2>
+        <p class="shen_auth-user__meta" id="shen_login_user_meta"></p>
+        <div class="shen_auth-user__actions">
+          <a class="shen_auth-user__btn shen_auth-user__btn--primary" href="./index.html">进入首页</a>
+          <button class="shen_auth-user__btn" id="shen_login_logout" type="button">退出登录</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shen_auth-footer">姓名：沈明伟 · 学号：24001010108 · 接口前缀：/api/shen_auth</footer>
+
+  <script src="./js/shen_auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+
+  后台管理 · 用户账号管理（增删改查 + 搜索 + 分页）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户账号管理 | 后台管理</title>
+  <link rel="stylesheet" href="./css/shen_admin.css" />
+</head>
+<body class="shen_admin-body" data-entity="users">
+  <div class="shen_admin-loading" id="shen_admin_loading">正在校验登录状态...</div>
+
+  <div class="shen_admin-layout">
+    <aside class="shen_admin-sidebar">
+      <div class="shen_admin-brand">
+        <p class="shen_admin-brand__title">科技资讯后台</p>
+        <p class="shen_admin-brand__sub">ADMIN CONSOLE</p>
+      </div>
+      <nav class="shen_admin-menu">
+        <a class="shen_admin-menu__link" href="./admin.html">数据仪表盘</a>
+        <a class="shen_admin-menu__link" href="./admin_news.html">科技新闻管理</a>
+        <a class="shen_admin-menu__link" href="./admin_gallery.html">图文专题管理</a>
+        <a class="shen_admin-menu__link is-active" href="./admin_users.html">用户账号管理</a>
+        <a class="shen_admin-menu__link" href="./index.html">返回前台首页</a>
+      </nav>
+      <div class="shen_admin-sidebar__footer">沈明伟 · 24001010108<br />端口 8108 · /api/shen_admin</div>
+    </aside>
+
+    <div class="shen_admin-main">
+      <header class="shen_admin-topbar">
+        <h1 class="shen_admin-topbar__title">用户账号管理</h1>
+        <div class="shen_admin-topbar__right">
+          <span id="shen_admin_user">管理员</span>
+          <button class="shen_admin-logout" id="shen_admin_logout" type="button">退出登录</button>
+        </div>
+      </header>
+
+      <main class="shen_admin-content">
+        <div class="shen_admin-toolbar">
+          <input class="shen_admin-search" id="shen_search_input" type="text" placeholder="搜索用户名 / 昵称" />
+          <button class="shen_admin-btn shen_admin-btn--primary" id="shen_search_btn" type="button">搜索</button>
+          <button class="shen_admin-btn shen_admin-btn--ghost" id="shen_reset_btn" type="button">重置</button>
+          <button class="shen_admin-btn shen_admin-btn--primary" id="shen_add_btn" type="button">+ 新增用户</button>
+        </div>
+
+        <div class="shen_admin-table-wrap">
+          <table class="shen_admin-table">
+            <thead><tr id="shen_table_head"></tr></thead>
+            <tbody id="shen_table_body"></tbody>
+          </table>
+        </div>
+
+        <div class="shen_admin-pager">
+          <span id="shen_pager_info">共 0 条</span>
+          <div class="shen_admin-pager__pages" id="shen_pager_pages"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="shen_admin-modal" id="shen_form_modal">
+    <div class="shen_admin-modal__box">
+      <div class="shen_admin-modal__head">
+        <h2 class="shen_admin-modal__title" id="shen_form_title">新增用户</h2>
+        <button class="shen_admin-modal__close" id="shen_form_close" type="button">×</button>
+      </div>
+      <div class="shen_admin-modal__body" id="shen_form_fields"></div>
+      <div class="shen_admin-modal__foot">
+        <button class="shen_admin-btn shen_admin-btn--ghost" id="shen_form_cancel" type="button">取消</button>
+        <button class="shen_admin-btn shen_admin-btn--primary" id="shen_form_save" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 详情弹窗 -->
+  <div class="shen_admin-modal" id="shen_detail_modal">
+    <div class="shen_admin-modal__box">
+      <div class="shen_admin-modal__head">
+        <h2 class="shen_admin-modal__title">数据详情</h2>
+        <button class="shen_admin-modal__close" id="shen_detail_close" type="button">×</button>
+      </div>
+      <div class="shen_admin-modal__body" id="shen_detail_body"></div>
+      <div class="shen_admin-modal__foot">
+        <button class="shen_admin-btn shen_admin-btn--ghost" id="shen_detail_cancel" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shen_admin-toast" id="shen_admin_toast"></div>
+
+  <script src="./js/shen_admin_common.js"></script>
+  <script src="./js/shen_admin_entity.js"></script>
+</body>
+</html>

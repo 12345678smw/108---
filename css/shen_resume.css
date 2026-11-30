@@ -1,0 +1,862 @@
+/**
+ * 姓名：【沈明伟】 | 学号：【24001010108】 |
+ * 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 个人简历页面样式（resume.html）：深色科技风 + 毛玻璃卡片 + Canvas 背景动画
+ * 所有类名以 shen_rs 前缀命名，未使用任何第三方样式库
+ */
+
+/* 设计变量 */
+.shen_rs-body {
+  --shen_rs_navy: #06172c;
+  --shen_rs_navy_2: #0b2545;
+  --shen_rs_blue: #2f6fb0;
+  --shen_rs_sky: #38bdf8;
+  --shen_rs_text: #16324f;
+  --shen_rs_text_light: #5b7089;
+  --shen_rs_border: #e2ebf5;
+  --shen_rs_card: rgba(255, 255, 255, 0.95);
+  --shen_rs_radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body.shen_rs-body {
+  min-height: 100vh;
+  font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #e8f1fb;
+  background:
+    radial-gradient(circle at 18% -10%, #14406f 0%, transparent 55%),
+    radial-gradient(circle at 88% 8%, #0f3358 0%, transparent 45%),
+    linear-gradient(180deg, #081c34 0%, #051426 55%, #030c18 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--shen_rs_sky);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Canvas 背景 */
+.shen_rs-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 顶部导航 */
+.shen_rs-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+  padding: 0 28px;
+  background-color: rgba(5, 18, 34, 0.72);
+  border-bottom: 1px solid rgba(120, 180, 235, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.shen_rs-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f1f7ff;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.shen_rs-brand:hover {
+  text-decoration: none;
+}
+
+.shen_rs-brand__logo {
+  padding: 4px 9px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #04121f;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+  border-radius: 6px;
+}
+
+.shen_rs-brand__text {
+  font-size: 14px;
+  color: rgba(232, 241, 251, 0.85);
+}
+
+.shen_rs-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.shen_rs-nav__link {
+  font-size: 14px;
+  color: rgba(232, 241, 251, 0.75);
+}
+
+.shen_rs-nav__link:hover,
+.shen_rs-nav__link.is-active {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.shen_rs-nav__link.is-active {
+  position: relative;
+}
+
+.shen_rs-nav__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: linear-gradient(90deg, #38bdf8, transparent);
+  border-radius: 2px;
+}
+
+.shen_rs-print {
+  padding: 7px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #04121f;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.shen_rs-print:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(56, 189, 248, 0.28);
+}
+
+/* 页面主体 */
+.shen_rs-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 108px 24px 48px;
+}
+
+/* 首屏 */
+.shen_rs-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.shen_rs-eyebrow {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 5px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #7dd3fc;
+  background-color: rgba(56, 189, 248, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 999px;
+}
+
+.shen_rs-name {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0;
+  font-size: clamp(46px, 7vw, 76px);
+  line-height: 1.1;
+  letter-spacing: 4px;
+  color: #ffffff;
+}
+
+.shen_rs-name__en {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: rgba(125, 211, 252, 0.75);
+}
+
+.shen_rs-job {
+  margin: 16px 0 10px;
+  font-size: clamp(16px, 2.1vw, 20px);
+  font-weight: 600;
+  color: #9fd4f5;
+}
+
+.shen_rs-edu-line {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  color: rgba(214, 231, 245, 0.78);
+}
+
+.shen_rs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.shen_rs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  font-size: 13px;
+  color: rgba(232, 241, 251, 0.9);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  border-radius: 999px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+a.shen_rs-chip:hover {
+  color: #ffffff;
+  background-color: rgba(56, 189, 248, 0.12);
+  border-color: rgba(125, 211, 252, 0.5);
+  text-decoration: none;
+}
+
+.shen_rs-chip__label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #6fb6e8;
+}
+
+/* 名片卡 */
+.shen_rs-idcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 22px 22px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  border-radius: 22px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 24px 48px rgba(2, 10, 22, 0.45);
+  animation: shen_rs_float 6s ease-in-out infinite;
+}
+
+@keyframes shen_rs_float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.shen_rs-idcard__ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, #38bdf8, #2f6fb0, #7dd3fc, #38bdf8);
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.35);
+}
+
+.shen_rs-idcard__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  font-size: 38px;
+  font-weight: 700;
+  color: #e8f6ff;
+  background: linear-gradient(150deg, #0b2545, #123a66);
+  border-radius: 50%;
+}
+
+.shen_rs-idcard__name {
+  margin: 16px 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.shen_rs-idcard__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  color: rgba(214, 231, 245, 0.8);
+}
+
+.shen_rs-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+}
+
+.shen_rs-dot--blue {
+  background-color: var(--shen_rs_blue);
+  box-shadow: 0 0 0 3px rgba(47, 111, 176, 0.15);
+}
+
+.shen_rs-dot--gray {
+  background-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.16);
+}
+
+.shen_rs-idcard__facts {
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  background-color: rgba(4, 18, 31, 0.35);
+  border: 1px solid rgba(125, 211, 252, 0.12);
+  border-radius: 12px;
+}
+
+.shen_rs-idcard__fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 0;
+  font-size: 12.5px;
+  color: rgba(214, 231, 245, 0.68);
+}
+
+.shen_rs-idcard__fact span:last-child {
+  font-weight: 600;
+  color: #d8ecfb;
+  text-align: right;
+}
+
+/* 数据概览 */
+.shen_rs-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.shen_rs-stat {
+  padding: 16px 18px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(125, 211, 252, 0.14);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.shen_rs-stat strong {
+  display: block;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.shen_rs-stat span {
+  font-size: 12.5px;
+  color: rgba(214, 231, 245, 0.68);
+}
+
+/* 双栏布局 */
+.shen_rs-layout {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 22px;
+}
+
+.shen_rs-side {
+  position: sticky;
+  top: 86px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.shen_rs-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* 卡片 */
+.shen_rs-card {
+  padding: 24px;
+  color: var(--shen_rs_text);
+  background: var(--shen_rs_card);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: var(--shen_rs_radius);
+  box-shadow: 0 18px 42px rgba(2, 10, 22, 0.35);
+}
+
+.shen_rs-card__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  font-size: 19px;
+  color: #0b2545;
+  border-bottom: 1px solid var(--shen_rs_border);
+}
+
+.shen_rs-card__index {
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0b2545, #2f6fb0);
+  border-radius: 6px;
+}
+
+.shen_rs-card__en {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: #9db2c8;
+}
+
+/* 左侧：基本信息 */
+.shen_rs-info {
+  margin: 0;
+}
+
+.shen_rs-info__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #eaf1f8;
+}
+
+.shen_rs-info__row:last-child {
+  border-bottom: none;
+}
+
+.shen_rs-info__row dt {
+  flex: none;
+  font-size: 13px;
+  color: var(--shen_rs_text_light);
+}
+
+.shen_rs-info__row dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #16324f;
+  text-align: right;
+  word-break: break-all;
+}
+
+.shen_rs-info__row dd a {
+  color: #2f6fb0;
+}
+
+/* 左侧：教育经历 */
+.shen_rs-school {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shen_rs-school strong {
+  font-size: 16px;
+  color: #0b2545;
+}
+
+.shen_rs-school__date {
+  font-size: 12px;
+  color: var(--shen_rs_text_light);
+  white-space: nowrap;
+}
+
+.shen_rs-school__major {
+  margin: 4px 0 2px;
+  font-size: 14px;
+  color: #24486e;
+}
+
+.shen_rs-school__meta {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  color: var(--shen_rs_text_light);
+}
+
+.shen_rs-subtitle {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #2f6fb0;
+}
+
+/* 列表 */
+.shen_rs-list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shen_rs-list li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  color: #40566e;
+}
+
+.shen_rs-list li::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  background-color: var(--shen_rs_blue);
+  border-radius: 50%;
+}
+
+.shen_rs-list--rich li {
+  padding-left: 18px;
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
+
+.shen_rs-list--rich li::before {
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(135deg, #38bdf8, #2f6fb0);
+}
+
+.shen_rs-list--rich strong,
+.shen_rs-list--project strong {
+  color: #0b2545;
+}
+
+/* 技能标签 */
+.shen_rs-skill {
+  margin-bottom: 14px;
+}
+
+.shen_rs-skill:last-child {
+  margin-bottom: 0;
+}
+
+.shen_rs-skill__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #16324f;
+}
+
+.shen_rs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shen_rs-tag {
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #1c4c7a;
+  background-color: #eef5fd;
+  border: 1px solid #d8e8f7;
+  border-radius: 999px;
+}
+
+/* 项目经历 */
+.shen_rs-project {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed var(--shen_rs_border);
+}
+
+.shen_rs-project:last-of-type {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.shen_rs-project__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shen_rs-project__name {
+  margin: 0;
+  font-size: 16px;
+  color: #0b2545;
+}
+
+.shen_rs-project__date {
+  flex: none;
+  font-size: 12px;
+  color: #7d90a4;
+}
+
+.shen_rs-project__role {
+  margin: 2px 0 4px;
+  font-size: 12.5px;
+  color: #2f6fb0;
+}
+
+.shen_rs-project__tech {
+  margin: 0 0 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: #40607f;
+  background-color: #f2f8ff;
+  border: 1px solid #e2eef9;
+  border-radius: 8px;
+}
+
+.shen_rs-list--project li {
+  margin-bottom: 5px;
+  line-height: 1.75;
+}
+
+/* 自我评价 */
+.shen_rs-about {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #40566e;
+}
+
+.shen_rs-signature {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--shen_rs_border);
+  font-size: 12.5px;
+  color: #7d90a4;
+}
+
+.shen_rs-signature span:first-child {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #0b2545;
+}
+
+/* 页脚 */
+.shen_rs-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 24px 34px;
+  font-size: 12.5px;
+  color: rgba(178, 200, 220, 0.55);
+}
+
+/* 滚动进入动画 */
+.shen_rs-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.shen_rs-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+  .shen_rs-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .shen_rs-idcard {
+    max-width: 380px;
+  }
+
+  .shen_rs-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .shen_rs-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .shen_rs-side {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .shen_rs-topbar {
+    padding: 0 14px;
+  }
+
+  .shen_rs-brand__text,
+  .shen_rs-nav__link {
+    display: none;
+  }
+
+  .shen_rs-wrap {
+    padding: 92px 14px 36px;
+  }
+
+  .shen_rs-name {
+    gap: 10px;
+    letter-spacing: 2px;
+  }
+
+  .shen_rs-name__en {
+    font-size: 12px;
+  }
+
+  .shen_rs-card {
+    padding: 18px;
+  }
+
+  .shen_rs-project__head {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .shen_rs-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* 打印样式：白底黑字，隐藏动画背景与导航 */
+@media print {
+  body.shen_rs-body {
+    background: #ffffff !important;
+    color: #000000;
+  }
+
+  .shen_rs-canvas,
+  .shen_rs-topbar,
+  .shen_rs-footer {
+    display: none !important;
+  }
+
+  .shen_rs-wrap {
+    max-width: none;
+    padding: 0;
+  }
+
+  .shen_rs-name,
+  .shen_rs-job,
+  .shen_rs-edu-line,
+  .shen_rs-chip,
+  .shen_rs-brand__text {
+    color: #000000 !important;
+  }
+
+  .shen_rs-chip {
+    border-color: #cccccc !important;
+    background: none !important;
+  }
+
+  .shen_rs-idcard {
+    background: none !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  .shen_rs-idcard__name,
+  .shen_rs-idcard__status,
+  .shen_rs-idcard__fact,
+  .shen_rs-idcard__fact span:last-child {
+    color: #000000 !important;
+  }
+
+  .shen_rs-stat {
+    background: none !important;
+    border: 1px solid #dddddd !important;
+  }
+
+  .shen_rs-stat strong,
+  .shen_rs-stat span {
+    color: #000000 !important;
+  }
+
+  .shen_rs-card {
+    background: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .shen_rs-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .shen_rs-side {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shen_rs-idcard {
+    animation: none;
+  }
+
+  .shen_rs-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

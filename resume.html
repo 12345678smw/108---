@@ -1,0 +1,275 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+
+  大学生个人简历页面：根据《沈明伟个人简历.docx》整理为网页版简历，
+  采用深色科技风 + Canvas 粒子网络背景动画，纯原生 HTML / CSS / JavaScript，无任何第三方库与 CDN。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沈明伟 · 个人简历 | Java 开发 / Web 前端</title>
+  <link rel="stylesheet" href="./css/shen_resume.css" />
+</head>
+<body class="shen_rs-body">
+  <!-- Canvas 背景动画 -->
+  <canvas id="shen_resume_canvas" class="shen_rs-canvas"></canvas>
+
+  <!-- 顶部导航 -->
+  <header class="shen_rs-topbar">
+    <a class="shen_rs-brand" href="./index.html">
+      <span class="shen_rs-brand__logo">SHEN</span>
+      <span class="shen_rs-brand__text">科技资讯全栈平台</span>
+    </a>
+    <nav class="shen_rs-nav">
+      <a class="shen_rs-nav__link" href="./index.html">首页</a>
+      <a class="shen_rs-nav__link is-active" href="./resume.html">个人简历</a>
+      <button class="shen_rs-print" id="shen_rs_print" type="button">打印 / 导出 PDF</button>
+    </nav>
+  </header>
+
+  <main class="shen_rs-wrap">
+    <!-- 首屏：姓名、求职意向与联系方式 -->
+    <section class="shen_rs-hero">
+      <div class="shen_rs-hero__text shen_rs-reveal">
+        <p class="shen_rs-eyebrow">PERSONAL RESUME · 个人简历</p>
+        <h1 class="shen_rs-name">沈明伟<span class="shen_rs-name__en">SHEN MINGWEI</span></h1>
+        <p class="shen_rs-job">求职意向｜Java 开发实习生 / Web 前端开发实习生</p>
+        <p class="shen_rs-edu-line">
+          计算机科学与技术 · 本科在读 · 2024.09 – 2028.06　|　大连东软信息学院　|　计算机 24001 班
+        </p>
+        <div class="shen_rs-chips">
+          <a class="shen_rs-chip" href="tel:17870257225">
+            <span class="shen_rs-chip__label">电话</span>17870257225
+          </a>
+          <a class="shen_rs-chip" href="mailto:2071896496@qq.com">
+            <span class="shen_rs-chip__label">邮箱</span>2071896496@qq.com
+          </a>
+          <span class="shen_rs-chip">
+            <span class="shen_rs-chip__label">现居</span>大连
+          </span>
+          <span class="shen_rs-chip">
+            <span class="shen_rs-chip__label">出生</span>2006.6
+          </span>
+          <span class="shen_rs-chip">
+            <span class="shen_rs-chip__label">学号</span>24001010108
+          </span>
+        </div>
+      </div>
+
+      <aside class="shen_rs-idcard shen_rs-reveal">
+        <div class="shen_rs-idcard__ring">
+          <div class="shen_rs-idcard__avatar">沈</div>
+        </div>
+        <p class="shen_rs-idcard__name">沈明伟 · SHEN MINGWEI</p>
+        <p class="shen_rs-idcard__status"><span class="shen_rs-dot"></span>本科在读 · 求职实习</p>
+        <div class="shen_rs-idcard__facts">
+          <p class="shen_rs-idcard__fact"><span>学历</span><span>本科在读</span></p>
+          <p class="shen_rs-idcard__fact"><span>预计毕业</span><span>2028.06</span></p>
+          <p class="shen_rs-idcard__fact"><span>项目经历</span><span>4 个</span></p>
+          <p class="shen_rs-idcard__fact"><span>技术方向</span><span>Java / Web / 鸿蒙</span></p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 技术方向概览 -->
+    <section class="shen_rs-stats shen_rs-reveal">
+      <div class="shen_rs-stat">
+        <strong>Java 后端</strong>
+        <span>SpringBoot / MySQL</span>
+      </div>
+      <div class="shen_rs-stat">
+        <strong>鸿蒙应用</strong>
+        <span>ArkTS / DevEco Studio</span>
+      </div>
+      <div class="shen_rs-stat">
+        <strong>Web 前端</strong>
+        <span>HTML / CSS / Flex</span>
+      </div>
+      <div class="shen_rs-stat">
+        <strong>网络基础</strong>
+        <span>TCP/IP / 交换机 / 路由器</span>
+      </div>
+    </section>
+
+    <div class="shen_rs-layout">
+      <!-- 左侧栏 -->
+      <aside class="shen_rs-side">
+        <section class="shen_rs-card shen_rs-reveal">
+          <h2 class="shen_rs-card__title"><span class="shen_rs-card__index">01</span>基本信息</h2>
+          <dl class="shen_rs-info">
+            <div class="shen_rs-info__row">
+              <dt>姓名</dt>
+              <dd>沈明伟</dd>
+            </div>
+            <div class="shen_rs-info__row">
+              <dt>出生年月</dt>
+              <dd>2006.6</dd>
+            </div>
+            <div class="shen_rs-info__row">
+              <dt>现居城市</dt>
+              <dd>大连</dd>
+            </div>
+            <div class="shen_rs-info__row">
+              <dt>学历</dt>
+              <dd>本科在读</dd>
+            </div>
+            <div class="shen_rs-info__row">
+              <dt>邮箱</dt>
+              <dd><a href="mailto:2071896496@qq.com">2071896496@qq.com</a></dd>
+            </div>
+            <div class="shen_rs-info__row">
+              <dt>电话</dt>
+              <dd><a href="tel:17870257225">17870257225</a></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="shen_rs-card shen_rs-reveal">
+          <h2 class="shen_rs-card__title"><span class="shen_rs-card__index">02</span>教育经历</h2>
+          <div class="shen_rs-school">
+            <strong>大连东软信息学院</strong>
+            <span class="shen_rs-school__date">2024.09 – 2028.06</span>
+          </div>
+          <p class="shen_rs-school__major">计算机科学与技术 · 本科</p>
+          <p class="shen_rs-school__meta">计算机 24001 班 · 学号 24001010108</p>
+
+          <h3 class="shen_rs-subtitle">主修课程</h3>
+          <div class="shen_rs-tags">
+            <span class="shen_rs-tag">数据结构</span>
+            <span class="shen_rs-tag">计算机网络</span>
+            <span class="shen_rs-tag">操作系统</span>
+            <span class="shen_rs-tag">Java 程序设计</span>
+            <span class="shen_rs-tag">高级网页设计</span>
+            <span class="shen_rs-tag">数据库原理</span>
+          </div>
+        </section>
+
+        <section class="shen_rs-card shen_rs-reveal">
+          <h2 class="shen_rs-card__title"><span class="shen_rs-card__index">03</span>专业技能</h2>
+
+          <div class="shen_rs-skill">
+            <h3 class="shen_rs-skill__label"><span class="shen_rs-dot shen_rs-dot--blue"></span>编程语言</h3>
+            <div class="shen_rs-tags">
+              <span class="shen_rs-tag">Java</span>
+              <span class="shen_rs-tag">HTML</span>
+              <span class="shen_rs-tag">CSS</span>
+              <span class="shen_rs-tag">JavaScript</span>
+              <span class="shen_rs-tag">ArkTS（鸿蒙）</span>
+            </div>
+          </div>
+
+          <div class="shen_rs-skill">
+            <h3 class="shen_rs-skill__label"><span class="shen_rs-dot shen_rs-dot--blue"></span>框架工具</h3>
+            <div class="shen_rs-tags">
+              <span class="shen_rs-tag">SpringBoot</span>
+              <span class="shen_rs-tag">MySQL</span>
+              <span class="shen_rs-tag">Postman</span>
+              <span class="shen_rs-tag">Git</span>
+              <span class="shen_rs-tag">IntelliJ IDEA</span>
+              <span class="shen_rs-tag">DevEco Studio</span>
+            </div>
+          </div>
+
+          <div class="shen_rs-skill">
+            <h3 class="shen_rs-skill__label"><span class="shen_rs-dot"></span>网络基础</h3>
+            <div class="shen_rs-tags">
+              <span class="shen_rs-tag">PacketTracer 网络实验</span>
+              <span class="shen_rs-tag">TCP/IP 协议栈</span>
+              <span class="shen_rs-tag">交换机原理</span>
+              <span class="shen_rs-tag">路由器原理</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- 主栏 -->
+      <div class="shen_rs-main">
+        <section class="shen_rs-card shen_rs-reveal">
+          <h2 class="shen_rs-card__title"><span class="shen_rs-card__index">04</span>项目经历<span class="shen_rs-card__en">PROJECTS</span></h2>
+
+          <article class="shen_rs-project">
+            <div class="shen_rs-project__head">
+              <h3 class="shen_rs-project__name">校园招聘网站后端系统</h3>
+              <span class="shen_rs-project__date">2025.09 – 2025.12</span>
+            </div>
+            <p class="shen_rs-project__role">课程项目 · Java 后端开发</p>
+            <p class="shen_rs-project__tech">Java / SpringBoot / MySQL</p>
+            <ul class="shen_rs-list shen_rs-list--project">
+              <li>基于 SpringBoot 框架搭建后端服务，完成用户注册登录、职位发布、简历投递等核心接口开发。</li>
+              <li>使用 Postman 完成接口联调，验证请求参数与返回数据格式。</li>
+              <li>采用 MySQL 进行数据持久化，设计用户表、职位表、投递记录表等数据表结构。</li>
+            </ul>
+          </article>
+
+          <article class="shen_rs-project">
+            <div class="shen_rs-project__head">
+              <h3 class="shen_rs-project__name">HarmonyOS 移动端应用</h3>
+              <span class="shen_rs-project__date">2025.03 – 2025.06</span>
+            </div>
+            <p class="shen_rs-project__role">课程项目 · 鸿蒙应用开发</p>
+            <p class="shen_rs-project__tech">ArkTS / DevEco Studio</p>
+            <ul class="shen_rs-list shen_rs-list--project">
+              <li>使用 DevEco Studio 进行鸿蒙应用开发，采用 ArkTS 语言构建页面与交互逻辑。</li>
+              <li>完成 UI 布局设计与多页面跳转，熟悉鸿蒙应用开发完整流程。</li>
+            </ul>
+          </article>
+
+          <article class="shen_rs-project">
+            <div class="shen_rs-project__head">
+              <h3 class="shen_rs-project__name">智能车竞赛项目（团队）</h3>
+              <span class="shen_rs-project__date">2025.09 – 2026.01</span>
+            </div>
+            <p class="shen_rs-project__role">团队竞赛 · 模块开发与联调测试</p>
+            <ul class="shen_rs-list shen_rs-list--project">
+              <li>参与智能车竞赛项目，负责相关模块的代码编写与联调测试。</li>
+              <li>完成项目答辩展示，锻炼团队协作与技术表达能力。</li>
+            </ul>
+          </article>
+
+          <article class="shen_rs-project">
+            <div class="shen_rs-project__head">
+              <h3 class="shen_rs-project__name">Web 前端页面开发</h3>
+              <span class="shen_rs-project__date">2024.10 – 2024.12</span>
+            </div>
+            <p class="shen_rs-project__role">课程实训 · 响应式网页设计</p>
+            <p class="shen_rs-project__tech">HTML / CSS / Flex</p>
+            <ul class="shen_rs-list shen_rs-list--project">
+              <li>运用 HTML / CSS 与 Flex 弹性布局完成响应式网页设计，完成《高级网页设计》课程实训。</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="shen_rs-card shen_rs-reveal">
+          <h2 class="shen_rs-card__title"><span class="shen_rs-card__index">05</span>校内经历<span class="shen_rs-card__en">CAMPUS</span></h2>
+          <ul class="shen_rs-list shen_rs-list--rich">
+            <li>参与团支部推优、国家助学金评议等班级事务，具备责任心与服务意识。</li>
+            <li>坚持每周规律健身锻炼，身体素质良好，自律性强。</li>
+            <li>自主学习鸿蒙开发、Web 前端、Java 后端等多方向技术，持续提升编程实战能力。</li>
+          </ul>
+        </section>
+
+        <section class="shen_rs-card shen_rs-reveal">
+          <h2 class="shen_rs-card__title"><span class="shen_rs-card__index">06</span>自我评价<span class="shen_rs-card__en">ABOUT ME</span></h2>
+          <p class="shen_rs-about">
+            做事踏实认真，学习主动性强，能快速上手新技术；具备良好的沟通协作能力与责任心。
+          </p>
+          <div class="shen_rs-signature">
+            <span>沈明伟</span>
+            <span>计算机科学与技术 · 本科在读 · 2028 届</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="shen_rs-footer">
+    <span>姓名：沈明伟 · 学号：24001010108 · 简历页面课程作品</span>
+    <span>纯原生 HTML / CSS / JavaScript · Canvas 粒子背景</span>
+  </footer>
+
+  <script src="./js/shen_resume.js"></script>
+</body>
+</html>

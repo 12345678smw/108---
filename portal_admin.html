@@ -1,0 +1,142 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+
+  页面导航管理页：左侧表单新增 / 编辑，右侧列表展示与筛选，
+  读取走 Supabase PostgREST，写操作走 Edge Function shen-portal-pages
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>页面管理 | 科技资讯全栈平台 | 沈明伟 24001010108</title>
+  <link rel="stylesheet" href="./css/shen_common.css" />
+  <link rel="stylesheet" href="./css/shen_portal.css" />
+  <link rel="stylesheet" href="./css/shen_portal_admin.css" />
+</head>
+<body class="shen_pt-body">
+  <!-- Canvas 背景动画 -->
+  <canvas id="shen_canvas" class="shen_canvas"></canvas>
+
+  <!-- 顶部导航 -->
+  <header class="shen_pt-topbar">
+    <a class="shen_pt-brand" href="./index.html">
+      <span class="shen_pt-brand__logo">SHEN</span>
+      <span>科技资讯全栈平台</span>
+    </a>
+    <nav class="shen_pt-nav">
+      <a class="shen_pt-nav__link" href="./index.html">首页</a>
+      <a class="shen_pt-nav__link" href="./resume.html">个人简历</a>
+      <a class="shen_pt-nav__admin is-active" href="./portal_admin.html">页面管理</a>
+    </nav>
+  </header>
+
+  <main class="shen_pta-layout">
+    <!-- 标题与统计 -->
+    <section class="shen_pta-head">
+      <div>
+        <h1 class="shen_pta-title">页面导航管理</h1>
+        <p class="shen_pta-subtitle">
+          数据存储于 Supabase <code>shen_portal_page</code> 表，新增 / 修改 / 删除经 Edge Function 写入。
+        </p>
+      </div>
+      <div class="shen_pta-stats">
+        <span class="shen_pta-stat">全部<strong id="shen_pta_stat_total">--</strong></span>
+        <span class="shen_pta-stat">纯前端<strong id="shen_pta_stat_frontend">--</strong></span>
+        <span class="shen_pta-stat">Supabase<strong id="shen_pta_stat_supabase">--</strong></span>
+        <span class="shen_pta-stat">后台接口<strong id="shen_pta_stat_api">--</strong></span>
+      </div>
+    </section>
+
+    <!-- 表单面板 -->
+    <section class="shen_pta-panel">
+      <h2 class="shen_pta-panel__title">
+        <span id="shen_pta_form_title">新增页面</span>
+        <span class="shen_pta-mode" id="shen_pta_mode">当前模式：新增</span>
+      </h2>
+
+      <form id="shen_pta_form" autocomplete="off">
+        <div class="shen_pta-field">
+          <label for="shen_pta_title">页面标题</label>
+          <input type="text" id="shen_pta_title" maxlength="60" placeholder="例如：个人简历" required />
+        </div>
+
+        <div class="shen_pta-field">
+          <label for="shen_pta_desc">页面描述</label>
+          <textarea id="shen_pta_desc" maxlength="200" placeholder="一句话介绍该页面的内容（选填）"></textarea>
+        </div>
+
+        <div class="shen_pta-field">
+          <label for="shen_pta_url">页面链接</label>
+          <input type="text" id="shen_pta_url" maxlength="300" placeholder="例如：./resume.html" required />
+        </div>
+
+        <div class="shen_pta-field">
+          <label for="shen_pta_category">页面分类</label>
+          <select id="shen_pta_category">
+            <option value="frontend">纯前端</option>
+            <option value="supabase">Supabase</option>
+            <option value="api">后台接口</option>
+          </select>
+        </div>
+
+        <div class="shen_pta-row">
+          <div class="shen_pta-field">
+            <label for="shen_pta_sort">排序值（小的在前）</label>
+            <input type="number" id="shen_pta_sort" value="100" min="0" max="9999" step="1" />
+          </div>
+          <div class="shen_pta-field">
+            <label for="shen_pta_status">上架状态</label>
+            <select id="shen_pta_status">
+              <option value="active">已上架</option>
+              <option value="hidden">已隐藏</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="shen_pta-check">
+          <input type="checkbox" id="shen_pta_featured" />
+          设为首页精选（同一时间建议只保留一个）
+        </label>
+
+        <div class="shen_pta-actions">
+          <button class="shen_pta-btn" type="submit" id="shen_pta_submit">新增页面</button>
+          <button class="shen_pta-btn shen_pta-btn--ghost" type="button" id="shen_pta_cancel" style="display:none;">取消编辑</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 列表面板 -->
+    <section class="shen_pta-list-panel">
+      <div class="shen_pta-toolbar">
+        <h2 class="shen_pta-toolbar__title">页面列表</h2>
+        <div class="shen_pta-filter">
+          <button type="button" data-shen-filter="all" class="is-active">全部</button>
+          <button type="button" data-shen-filter="frontend">纯前端</button>
+          <button type="button" data-shen-filter="supabase">Supabase</button>
+          <button type="button" data-shen-filter="api">后台接口</button>
+        </div>
+      </div>
+
+      <table class="shen_pta-table" id="shen_pta_table">
+        <thead>
+          <tr>
+            <th>页面</th>
+            <th>分类</th>
+            <th>排序</th>
+            <th>状态</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="shen_pta_tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="shen_pta-toast" id="shen_pta_toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/shen_canvas.js"></script>
+  <script src="./js/shen_portal_admin.js"></script>
+</body>
+</html>

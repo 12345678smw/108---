@@ -1,0 +1,97 @@
+<!--
+  姓名：【沈明伟】 | 学号：【24001010108】 |
+  时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash
+
+  后台管理 · 仪表盘（图表数据来自 /api/shen_admin/stats）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仪表盘 | 后台管理</title>
+  <link rel="stylesheet" href="./css/shen_admin.css" />
+</head>
+<body class="shen_admin-body">
+  <div class="shen_admin-loading" id="shen_admin_loading">正在校验登录状态...</div>
+
+  <div class="shen_admin-layout">
+    <aside class="shen_admin-sidebar">
+      <div class="shen_admin-brand">
+        <p class="shen_admin-brand__title">科技资讯后台</p>
+        <p class="shen_admin-brand__sub">ADMIN CONSOLE</p>
+      </div>
+      <nav class="shen_admin-menu">
+        <a class="shen_admin-menu__link is-active" href="./admin.html">数据仪表盘</a>
+        <a class="shen_admin-menu__link" href="./admin_news.html">科技新闻管理</a>
+        <a class="shen_admin-menu__link" href="./admin_gallery.html">图文专题管理</a>
+        <a class="shen_admin-menu__link" href="./admin_users.html">用户账号管理</a>
+        <a class="shen_admin-menu__link" href="./index.html">返回前台首页</a>
+      </nav>
+      <div class="shen_admin-sidebar__footer">沈明伟 · 24001010108<br />端口 8108 · /api/shen_admin</div>
+    </aside>
+
+    <div class="shen_admin-main">
+      <header class="shen_admin-topbar">
+        <h1 class="shen_admin-topbar__title">数据仪表盘</h1>
+        <div class="shen_admin-topbar__right">
+          <span id="shen_admin_user">管理员</span>
+          <button class="shen_admin-logout" id="shen_admin_logout" type="button">退出登录</button>
+        </div>
+      </header>
+
+      <main class="shen_admin-content">
+        <section class="shen_admin-cards">
+          <div class="shen_admin-card">
+            <p class="shen_admin-card__label">科技新闻</p>
+            <p class="shen_admin-card__value" id="shen_card_news">-<span class="shen_admin-card__unit">条</span></p>
+          </div>
+          <div class="shen_admin-card">
+            <p class="shen_admin-card__label">图文专题</p>
+            <p class="shen_admin-card__value" id="shen_card_gallery">-<span class="shen_admin-card__unit">条</span></p>
+          </div>
+          <div class="shen_admin-card">
+            <p class="shen_admin-card__label">注册用户</p>
+            <p class="shen_admin-card__value" id="shen_card_users">-<span class="shen_admin-card__unit">人</span></p>
+          </div>
+          <div class="shen_admin-card">
+            <p class="shen_admin-card__label">知识库文档</p>
+            <p class="shen_admin-card__value" id="shen_card_docs">-<span class="shen_admin-card__unit">篇</span></p>
+          </div>
+        </section>
+
+        <section class="shen_admin-charts">
+          <div class="shen_admin-chart-card">
+            <h2 class="shen_admin-chart-card__title">新闻分类数量分布</h2>
+            <p class="shen_admin-chart-card__desc">数据来源：shen_news 按分类聚合</p>
+            <canvas id="shen_chart_category"></canvas>
+          </div>
+          <div class="shen_admin-chart-card">
+            <h2 class="shen_admin-chart-card__title">知识库文档格式占比</h2>
+            <p class="shen_admin-chart-card__desc">数据来源：shen_kb_document 按格式聚合</p>
+            <canvas id="shen_chart_format"></canvas>
+          </div>
+        </section>
+
+        <section class="shen_admin-charts">
+          <div class="shen_admin-chart-card">
+            <h2 class="shen_admin-chart-card__title">近 7 日用户注册趋势</h2>
+            <p class="shen_admin-chart-card__desc">数据来源：shen_user 按注册日期统计</p>
+            <canvas id="shen_chart_trend"></canvas>
+          </div>
+          <div class="shen_admin-chart-card">
+            <h2 class="shen_admin-chart-card__title">新闻阅读量 Top 5</h2>
+            <p class="shen_admin-chart-card__desc">数据来源：shen_news 按阅读量倒序</p>
+            <canvas id="shen_chart_views"></canvas>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="shen_admin-toast" id="shen_admin_toast"></div>
+
+  <script src="./js/shen_admin_common.js"></script>
+  <script src="./js/shen_admin_dashboard.js"></script>
+</body>
+</html>
